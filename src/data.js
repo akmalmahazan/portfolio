@@ -313,7 +313,7 @@ export const projects = [
     id: 'chat-app',
     label: 'Networking project',
     title: 'Cross-platform chat',
-    short: 'Real-time chat and file transfer over TCP sockets between Windows and Ubuntu, with multithreading and basic encryption.',
+    short: 'A Python chat app that sends encrypted messages and files between Windows and Ubuntu in real time, over TCP sockets.',
     stack: ['Python', 'Windows', 'Ubuntu'],
     role: '',
     when: '',
