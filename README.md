@@ -95,7 +95,7 @@ The text and links above it are in `footer` in `data.js`.
 
 The music button in the menu opens a list of songs, played by YouTube. To add or change one, open it on YouTube, choose Share → Copy, and paste the link into `songs` in `data.js`. `songVolume` sets how loud songs start. An empty list hides the button.
 
-YouTube requires its video to stay visible while it plays, so closing the list pauses the song.
+YouTube requires its video to stay visible while it plays, so closing the list during a song shrinks it to a mini player in the corner.
 
 ## Update your resume
 

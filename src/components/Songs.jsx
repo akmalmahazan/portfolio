@@ -5,7 +5,7 @@ import { songs, songVolume } from '../data.js'
 const YOUTUBE = 'https://www.youtube-nocookie.com'
 const ENDED = 0
 const PLAYING = 1
-const BUFFERING = 3
+const ACTIVE = [-1, PLAYING, 3] // starting, playing or buffering
 
 // The video's id, from a normal or a shared (youtu.be) link.
 const videoId = (link) => link.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1]
@@ -15,9 +15,10 @@ const videoId = (link) => link.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1]
 // The page talks to the video with postMessage, so it needs no YouTube script
 // (ad blockers can stop that script, which left the player black).
 // YouTube requires its video to stay visible while it plays, so closing the list
-// pauses the song.
+// during a song shrinks it to a mini player in the corner.
 export function Songs() {
-  const [open, setOpen] = useState(false)
+  const [view, setView] = useState('closed') // closed | open | mini
+  const open = view === 'open'
   const [loaded, setLoaded] = useState(false)
   const [current, setCurrent] = useState(null) // index of the chosen song
   const [volume, setVolume] = useState(songVolume)
@@ -40,9 +41,15 @@ export function Songs() {
   }
 
   function close() {
+    const { song, ready, state } = player.current
+    setView(song !== null && (!ready || ACTIVE.includes(state)) ? 'mini' : 'closed')
+  }
+
+  function stop() {
     if (player.current.ready) command('pauseVideo')
-    else setLoaded(false) // still loading: don't start a song behind a closed list
-    setOpen(false)
+    else player.current.song = null // still loading: don't start it later
+    setView('closed')
+    btnRef.current.focus({ preventScroll: true })
   }
 
   function changeVolume(e) {
@@ -86,14 +93,11 @@ export function Songs() {
   }, [loaded])
 
   // While open: focus the first song, and close on Escape or an outside click.
-  // An outside click is ignored during a song, so visitors can listen while they browse.
   useEffect(() => {
     if (!open) return
     panelRef.current.querySelector('button').focus({ preventScroll: true })
     const onDown = (e) => {
-      if (panelRef.current.contains(e.target) || btnRef.current.contains(e.target)) return
-      const { state } = player.current
-      if (state !== PLAYING && state !== BUFFERING) close()
+      if (!panelRef.current.contains(e.target) && !btnRef.current.contains(e.target)) close()
     }
     const onKey = (e) => {
       if (e.key !== 'Escape') return
@@ -112,12 +116,8 @@ export function Songs() {
 
   function toggle() {
     if (open) return close()
-    if (!loaded) {
-      player.current.song = null
-      setCurrent(null)
-      setLoaded(true)
-    }
-    setOpen(true)
+    setLoaded(true)
+    setView('open')
   }
 
   return (
@@ -139,7 +139,7 @@ export function Songs() {
       </button>
       {/* In <body>, because the nav bar's transform would trap position: fixed. */}
       {createPortal(
-        <section id="songs" ref={panelRef} className={`songs-panel ${open ? 'is-open' : ''}`} aria-label="Songs" data-lenis-prevent>
+        <section id="songs" ref={panelRef} className={`songs-panel is-${view}`} aria-label="Songs" data-lenis-prevent>
           <ul className="songs-list">
             {songs.map((s, i) => (
               <li key={s.link}>
@@ -163,6 +163,14 @@ export function Songs() {
               />
             )}
           </div>
+          {view === 'mini' && (
+            <div className="songs-mini">
+              <p>{songs[current].title}</p>
+              <button type="button" onClick={stop}>
+                Stop
+              </button>
+            </div>
+          )}
           <label className="songs-volume">
             Volume
             <input type="range" min="0" max="100" value={volume} onChange={changeVolume} />
