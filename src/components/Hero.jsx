@@ -1,0 +1,185 @@
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { hero, person } from '../data.js'
+import { useFancyPointer } from '../lib/media.js'
+import { linkHandler } from '../lib/router.js'
+import { Magnetic } from './Magnetic.jsx'
+import { Mark } from './Mark.jsx'
+import { EASE_OUT, Reveal } from './Reveal.jsx'
+
+const claims = hero.intro.filter((p) => typeof p === 'object' && p.claim)
+
+// Shortest distance from a point to any of an element's line boxes
+// (a claim can wrap onto two lines, so it can have several boxes).
+function distanceTo(el, x, y) {
+  let best = Infinity
+  for (const r of el.getClientRects()) {
+    const dx = Math.max(r.left - x, 0, x - r.right)
+    const dy = Math.max(r.top - y, 0, y - r.bottom)
+    best = Math.min(best, Math.hypot(dx, dy))
+  }
+  return best
+}
+
+export function Hero() {
+  const fancy = useFancyPointer()
+  const sectionRef = useRef(null)
+  const lampRef = useRef(null)
+  const claimRefs = useRef([])
+  const activeRef = useRef(null)
+
+  const [active, setActive] = useState(null) // index of the claim nearest the cursor
+  const [lampOn, setLampOn] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+
+  function onPointerMove(e) {
+    if (!fancy || e.pointerType !== 'mouse') return
+    // Move the lamp without re-rendering React.
+    const box = sectionRef.current.getBoundingClientRect()
+    lampRef.current.style.setProperty('--lx', `${e.clientX - box.left}px`)
+    lampRef.current.style.setProperty('--ly', `${e.clientY - box.top}px`)
+    if (!lampOn) setLampOn(true)
+
+    // Find the nearest claim; only update state when it changes.
+    let nearest = 0
+    let nearestD = Infinity
+    claimRefs.current.forEach((el, i) => {
+      const d = distanceTo(el, e.clientX, e.clientY)
+      if (d < nearestD) {
+        nearestD = d
+        nearest = i
+      }
+    })
+    if (activeRef.current !== nearest) {
+      activeRef.current = nearest
+      setActive(nearest)
+    }
+  }
+
+  function onPointerLeave() {
+    activeRef.current = null
+    setActive(null)
+    setLampOn(false)
+  }
+
+  let claimIndex = 0
+  const paragraph = hero.intro.map((part, i) => {
+    if (typeof part === 'string') return part
+    if (part.mark) return <Mark key={i}>{part.mark}</Mark>
+    const n = claimIndex++
+    return (
+      <span key={i} ref={(el) => (claimRefs.current[n] = el)} className={`claim ${active === n ? 'is-active' : ''}`}>
+        {part.claim}
+        <sup>{n + 1}</sup>
+      </span>
+    )
+  })
+
+  return (
+    <section
+      id="top"
+      ref={sectionRef}
+      className="hero"
+      aria-labelledby="page-title"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+    >
+      <div ref={lampRef} className={`lamp ${lampOn ? 'is-on' : ''}`} aria-hidden="true" />
+
+      <div className="wrap hero-inner">
+        <div className="hero-main">
+          <Reveal as="p" className="status" i={0}>
+            <span className="status-dot" aria-hidden="true" />
+            {hero.status}
+          </Reveal>
+
+          <Reveal as="h1" i={1} id="page-title" tabIndex={-1} className="hero-name">
+            {person.heroName}
+          </Reveal>
+
+          <Reveal i={2}>
+            <p className="hero-intro">{paragraph}</p>
+          </Reveal>
+
+          <Reveal i={3} className="hero-actions">
+            <Magnetic href="#work" className="btn-primary" onClick={linkHandler('#work')}>
+              {hero.primaryAction}
+            </Magnetic>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              aria-expanded={showAll}
+              aria-controls="evidence-list"
+              onClick={() => setShowAll((s) => !s)}
+            >
+              <span className="btn-label">{showAll ? hero.evidenceButtonOpen : hero.evidenceButton}</span>
+            </button>
+          </Reveal>
+
+          <div id="evidence-list" className="evidence-wrap">
+            <AnimatePresence initial={false}>
+              {showAll && (
+                <motion.ol
+                  className="evidence"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                  transition={{ duration: 0.22, ease: EASE_OUT }}
+                >
+                  {claims.map((c, i) => (
+                    <li key={c.claim}>
+                      <span className="evidence-num" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <span>
+                        <strong>{c.claim}</strong>
+                        <span className="evidence-sep">: </span>
+                        {c.note}
+                      </span>
+                    </li>
+                  ))}
+                </motion.ol>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <Reveal as="ul" i={4} className="hero-facts">
+            {hero.facts.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </Reveal>
+        </div>
+
+        <Reveal i={2} className="hero-side">
+          {person.photo && (
+            <div className="hero-photo">
+              <img src={person.photo} alt={`Portrait of ${person.fullName}`} width="960" height="1200" fetchPriority="high" />
+              {/* A grey, blurred copy on top. It fades away on hover (see .hero-photo-veil). */}
+              <img className="hero-photo-veil" src={person.photo} alt="" width="960" height="1200" />
+            </div>
+          )}
+          {/* Margin notes: only for a mouse. Touch and keyboard users get the evidence list. */}
+          {fancy && (
+            <div className="margin" aria-hidden="true">
+              <AnimatePresence initial={false}>
+                {active !== null && (
+                  <motion.p
+                    key={active}
+                    className="margin-note"
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                    transition={{ duration: 0.2, ease: EASE_OUT }}
+                  >
+                    <span className="margin-num">{active + 1}</span>
+                    {claims[active].note}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
+        </Reveal>
+      </div>
+    </section>
+  )
+}
