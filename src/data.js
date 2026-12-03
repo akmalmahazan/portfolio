@@ -353,7 +353,7 @@ export const projects = [
       ],
       [
         'Small details',
-        'A plane shoots down my real GitHub contribution squares, and the Penang Bridge in the footer is drawn entirely in text characters.',
+        'A plane shoots down my real GitHub contribution squares, and the Penang sunset in the footer is drawn entirely in dots.',
       ],
       [
         'Made for everyone',
@@ -442,5 +442,14 @@ export const songs = [
 export const songVolume = 15
 
 export const footer = {
+  about: 'Computer Science student at UMPSA, on the defending side of security.',
+  links: [
+    ['Work', '#work'],
+    ['Tech stack', '#stack'],
+    ['Credentials', '#credentials'],
+    ['GitHub activity', '#github'],
+    ['Contact', '#contact'],
+  ],
   builtWith: 'Built with React, Motion and Lenis',
+  place: 'Penang', // next to the clock
 }

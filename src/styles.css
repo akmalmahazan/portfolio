@@ -2109,80 +2109,111 @@ button {
 }
 
 .footer {
-  padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  padding-top: 64px;
   border-top: 1px solid var(--line-dark);
   background: var(--ink);
   color: var(--muted-dark);
-  font-size: 14px;
+  font-size: 15px;
 }
 
-.footer-inner {
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px 32px;
+}
+
+.footer-name {
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.footer-about {
+  max-width: 36ch;
+  margin-top: 12px;
+}
+
+.footer-heading {
+  margin-bottom: 6px;
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 6px 28px;
-  padding-right: 72px; /* room for the back-to-top button */
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 14px;
 }
 
 .clock {
   font-variant-numeric: tabular-nums;
 }
 
-/* Penang Bridge at sunset in characters. The art is generated text (src/footerArt.js).
-   Glyph size follows the width (JetBrains Mono glyphs are 0.6em wide), up to 6.5px
-   (wide screens: about 780 x 390px). On phones it fits the screen width. */
-.footer:has(.bridge) {
-  padding-bottom: 0;
+@media (max-width: 699.98px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-top > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
-.bridge {
-  container-type: inline-size;
-  margin-top: 28px;
-  padding-bottom: env(safe-area-inset-bottom);
-  overflow: hidden;
-  /* Centres the drawing even when it's wider than the screen. */
-  display: flex;
-  justify-content: center;
+/* Penang at sunset, in dots. --dot is the size of one dot; whole numbers keep it sharp. */
+.penang {
+  --dot: 1px;
+  position: relative;
+  height: calc(200 * var(--dot));
+  background: url('/penang.png') center bottom / max(100%, 1280 * var(--dot)) auto no-repeat;
+  image-rendering: pixelated;
 }
 
-.bridge-art {
-  flex: none;
-  width: max-content;
-  margin: 0;
-  color: var(--muted-dark);
-  font-family: var(--mono);
-  font-size: clamp(3px, calc(100cqi / (var(--cols) * 0.6)), 6.5px);
-  line-height: 1;
-  letter-spacing: 0;
-  font-variant-ligatures: none; /* keep "--" and "__" as separate characters */
-  user-select: none;
-  /* A faint warm haze behind the towers, where the sun has just set. */
-  background: radial-gradient(ellipse 42% 38% at 42% 82%, rgb(233 180 90 / 0.13), transparent 72%);
-  /* Soft edges: the deck and sea fade out at the sides, the reflection fades at the bottom. */
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(to bottom, #000 94%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(to bottom, #000 94%, transparent);
-  mask-composite: intersect;
+/* Palm trees at both edges. */
+.penang::before,
+.penang::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(170 * var(--dot));
+  height: 100%;
+  background: url('/palms.png') 0 0 / 100% 100%;
 }
 
-/* Each row is tinted from cool grey (sky) to sunset amber (the waterline) by --glow. */
-.bridge-row {
-  color: color-mix(in oklab, #e9b45a calc(var(--glow) * 90%), #8d877a);
+.penang::after {
+  right: 0;
+  left: auto;
+  transform: scaleX(-1);
 }
 
-/* A few cable characters dim and brighten slowly, a few times, then rest. */
-.bridge.is-twinkling .twinkle {
-  animation: twinkle 4.5s var(--delay) ease-in-out 3;
+@media (max-width: 599.98px) {
+  .penang::before,
+  .penang::after {
+    display: none;
+  }
 }
 
-@keyframes twinkle {
-  0%,
-  100% { opacity: 1; }
-  50% { opacity: 0.2; }
+@media (min-width: 1200px) {
+  .penang {
+    --dot: 2px;
+  }
 }
 
 /* ─── Back to top ─────────────────────────────────────────── */
@@ -2300,6 +2331,10 @@ button {
 /* ─── Hover: only for devices that really hover ───────────── */
 
 @media (hover: hover) and (pointer: fine) {
+  .footer-link:hover {
+    color: var(--paper);
+  }
+
   /* Only the opacity changes, so the reveal stays smooth.
      The slight zoom hides the soft edge that blur leaves. */
   .hero-photo .hero-photo-veil {
@@ -2431,10 +2466,5 @@ button {
   .marquee-list[aria-hidden='true'],
   .marquee-controls {
     display: none;
-  }
-
-  /* No twinkle: the drawing stays still. */
-  .bridge.is-twinkling .twinkle {
-    animation: none !important;
   }
 }

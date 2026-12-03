@@ -8,6 +8,7 @@ import { BackToTop } from './components/BackToTop.jsx'
 import { Contact } from './components/Contact.jsx'
 import { Credentials } from './components/Credentials.jsx'
 import { Cursor } from './components/Cursor.jsx'
+import { Footer } from './components/Footer.jsx'
 import { GitHub } from './components/GitHub.jsx'
 import { Hero } from './components/Hero.jsx'
 import { Nav } from './components/Nav.jsx'
@@ -81,6 +82,7 @@ export default function App() {
         )}
         <Contact />
       </main>
+      <Footer />
       <BackToTop />
       {fancy && <Cursor />}
     </MotionConfig>

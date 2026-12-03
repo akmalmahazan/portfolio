@@ -83,22 +83,13 @@ instead of an invented logo. To add a real one:
 
 For a credential, the `logo` field in `data.js` picks the company logo shown beside it.
 
-## The footer bridge
+## The footer scene
 
-The Penang Bridge at sunset, at the bottom of every page, is plain text made from a photo.
-The dark silhouette (towers, deck, piers, boat) became dense characters (`@ % # * + = - : .`),
-darker streaks on the sea became `-` and `~` ripples, and the stay cables were drawn in as
-`/` and `\` fans from each tower to the deck. A broken, rippled reflection of the bridge sits
-on the sea. Each row is tinted from cool grey in the sky to sunset amber at the waterline
-(`bridgeHorizon` is that row; the colours are in `.bridge-row` in `styles.css`), with a faint
-warm haze behind the towers and soft fades at the edges.
+Penang at sunset, drawn in dots: Komtar, the Penang Bridge and Kek Lok Si. It's two small pictures:
+`public/penang.png` (the view) and `public/palms.png` (the palm trees, kept at the screen's edges and hidden on phones).
+Each dot is 1 pixel, or 2 on wide screens, so keep the sizes in `.penang` (`styles.css`) whole multiples of the picture size.
 
-When the footer scrolls into view, a few cable characters twinkle slowly for about
-15 seconds and then rest (no twinkle for visitors who prefer reduced motion).
-Screen readers skip the drawing.
-
-The text lives in `src/footerArt.js` (`bridgeRows`). To use a different drawing,
-replace `bridgeRows` with your own lines of text.
+The text and links above it are in `footer` in `data.js`.
 
 ## The songs
 
@@ -146,7 +137,6 @@ Netlify works the same way: build command `npm run build`, publish directory `di
 ```
 src/
   data.js              all content
-  footerArt.js         the footer drawing, as text
   styles.css           all styles (CSS variables at the top)
   App.jsx              chooses home or project page from the URL hash; handles scrolling between pages
   main.jsx             starts React
@@ -163,8 +153,8 @@ src/
     Credentials.jsx    certifications and courses
     ContributionGame.jsx  the plane shooting your GitHub squares
     GitHub.jsx         live repos from the GitHub API (cached 10 min)
-    Contact.jsx        contact section, copy button, footer clock
-    BridgeArt.jsx      the text drawing of the Penang Bridge in the footer
+    Contact.jsx        contact section and copy button
+    Footer.jsx         footer links, clock and the Penang scene
     Songs.jsx          the music button, song list and volume
     Magnetic.jsx       spring "magnetic" button
     Cursor.jsx         custom cursor (dot + ring)
