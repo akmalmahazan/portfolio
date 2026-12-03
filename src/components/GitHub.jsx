@@ -58,14 +58,14 @@ function useRepos() {
   return { ...state, retry: () => load({ force: true }) }
 }
 
-// "Pushed today", "Pushed 3 days ago", then an absolute date after a week.
-export function pushedLabel(iso, now = new Date()) {
+// "today", "3 days ago", then an absolute date after a week.
+function ago(iso, now = new Date()) {
   const then = new Date(iso)
   const days = Math.floor((now - then) / 86_400_000)
-  if (days < 1) return 'Pushed today'
-  if (days === 1) return 'Pushed yesterday'
-  if (days < 7) return `Pushed ${days} days ago`
-  return `Pushed on ${then.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
+  if (days < 1) return 'today'
+  if (days === 1) return 'yesterday'
+  if (days < 7) return `${days} days ago`
+  return `on ${then.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
 }
 
 function ProfileLink({ children = 'See all repositories on GitHub ↗' }) {
@@ -85,7 +85,18 @@ export function GitHub() {
     <section id="github" className="section" tabIndex={-1} aria-labelledby="github-heading">
       <div className="wrap">
         <SectionHeading id="github-heading" data={sections.github} />
-        <ContributionGame />
+        <ContributionGame>
+          {repos.length > 0 && (
+            <p>
+              Last pushed to{' '}
+              <a className="game-repo" href={repos[0].url} target="_blank" rel="noopener noreferrer" data-cursor="visit">
+                {repos[0].name}
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>{' '}
+              {ago(repos[0].pushedAt)}
+            </p>
+          )}
+        </ContributionGame>
 
         <div aria-live="polite" aria-busy={status === 'loading'}>
           {status === 'loading' && (
@@ -146,7 +157,7 @@ export function GitHub() {
                           {r.language}
                         </span>
                       )}
-                      <time dateTime={r.pushedAt}>{pushedLabel(r.pushedAt)}</time>
+                      <time dateTime={r.pushedAt}>Pushed {ago(r.pushedAt)}</time>
                     </p>
                   </Reveal>
                 ))}

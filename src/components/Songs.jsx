@@ -143,9 +143,9 @@ export function Songs() {
           <ul className="songs-list">
             {songs.map((s, i) => (
               <li key={s.link}>
-                <button type="button" className="dropdown-item songs-item" aria-pressed={i === current} onClick={() => play(i)}>
-                  <span className="dropdown-label">{s.artist}</span>
-                  <span className="dropdown-title">
+                <button type="button" className="songs-item" aria-pressed={i === current} onClick={() => play(i)}>
+                  <span className="songs-artist">{s.artist}</span>
+                  <span>
                     <span className="songs-title">{s.title}</span>
                   </span>
                 </button>

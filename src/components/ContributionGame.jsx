@@ -3,13 +3,15 @@ import { useInView } from 'motion/react'
 import { githubSection } from '../data.js'
 import { fetchContributions } from '../lib/contributions.js'
 import { useReducedMotionPref } from '../lib/media.js'
-import { createShooter } from '../lib/shooter.js'
+import { createShooter, SHADES } from '../lib/shooter.js'
+import { Logo } from './Logo.jsx'
 
 const EMPTY = { weeks: 53, cells: [] } // the blank grid shown while loading
 
 // Your GitHub contribution squares, with a plane shooting them.
 // It only runs while on screen, can be paused, and stays still under reduced motion.
-export function ContributionGame() {
+// children: the "last pushed" line under the squares.
+export function ContributionGame({ children }) {
   const canvasRef = useRef(null)
   const game = useRef(null)
   const inView = useInView(canvasRef)
@@ -67,7 +69,26 @@ export function ContributionGame() {
   return (
     <div className="game">
       <div className="game-screen">
+        {status === 'ready' && (
+          <p className="game-row game-sync">
+            <span className="status-dot" aria-hidden="true" />
+            Synced from GitHub
+            <Logo name="GitHub" size={18} mono />
+          </p>
+        )}
         <canvas ref={canvasRef} className="game-canvas" role="img" aria-label="My GitHub contribution squares, with a small plane shooting them" />
+        <div className="game-row">
+          {children}
+          <p className="game-legend">
+            Less
+            {[0, ...SHADES].map((shade) => (
+              <span key={shade} className="game-square" aria-hidden="true">
+                <span style={{ opacity: shade }} />
+              </span>
+            ))}
+            More
+          </p>
+        </div>
       </div>
       <div className="game-bar">
         <p aria-live="polite">{caption}</p>

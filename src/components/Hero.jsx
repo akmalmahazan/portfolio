@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { hero, person } from '../data.js'
-import { useFancyPointer } from '../lib/media.js'
+import { FINE_POINTER, useMediaQuery, useReducedMotionPref } from '../lib/media.js'
 import { linkHandler } from '../lib/router.js'
 import { Magnetic } from './Magnetic.jsx'
 import { Mark } from './Mark.jsx'
@@ -22,18 +22,22 @@ function distanceTo(el, x, y) {
 }
 
 export function Hero() {
-  const fancy = useFancyPointer()
+  const hasMouse = useMediaQuery(FINE_POINTER)
+  const reduced = useReducedMotionPref()
   const sectionRef = useRef(null)
   const lampRef = useRef(null)
   const claimRefs = useRef([])
   const activeRef = useRef(null)
 
-  const [active, setActive] = useState(null) // index of the claim nearest the cursor
+  const [nearest, setNearest] = useState(null) // index of the claim nearest the mouse or finger
+  const active = nearest ?? (hasMouse ? null : 0) // touch screens start with the first note showing
+  const [photoClear, setPhotoClear] = useState(false)
   const [lampOn, setLampOn] = useState(false)
   const [showAll, setShowAll] = useState(false)
 
-  function onPointerMove(e) {
-    if (!fancy || e.pointerType !== 'mouse') return
+  // Runs when the mouse moves, and when a finger touches or drags.
+  function onPoint(e) {
+    if (reduced) return
     // Move the lamp without re-rendering React.
     const box = sectionRef.current.getBoundingClientRect()
     lampRef.current.style.setProperty('--lx', `${e.clientX - box.left}px`)
@@ -41,24 +45,25 @@ export function Hero() {
     if (!lampOn) setLampOn(true)
 
     // Find the nearest claim; only update state when it changes.
-    let nearest = 0
+    let closest = 0
     let nearestD = Infinity
     claimRefs.current.forEach((el, i) => {
       const d = distanceTo(el, e.clientX, e.clientY)
       if (d < nearestD) {
         nearestD = d
-        nearest = i
+        closest = i
       }
     })
-    if (activeRef.current !== nearest) {
-      activeRef.current = nearest
-      setActive(nearest)
+    if (activeRef.current !== closest) {
+      activeRef.current = closest
+      setNearest(closest)
     }
   }
 
-  function onPointerLeave() {
+  function onPointerLeave(e) {
+    if (e.pointerType !== 'mouse') return // lifting a finger keeps the note open
     activeRef.current = null
-    setActive(null)
+    setNearest(null)
     setLampOn(false)
   }
 
@@ -81,7 +86,8 @@ export function Hero() {
       ref={sectionRef}
       className="hero"
       aria-labelledby="page-title"
-      onPointerMove={onPointerMove}
+      onPointerDown={onPoint}
+      onPointerMove={onPoint}
       onPointerLeave={onPointerLeave}
     >
       <div ref={lampRef} className={`lamp ${lampOn ? 'is-on' : ''}`} aria-hidden="true" />
@@ -152,14 +158,23 @@ export function Hero() {
 
         <Reveal i={2} className="hero-side">
           {person.photo && (
-            <div className="hero-photo">
+            // Blurred until hovered, tapped or pressed with the keyboard.
+            <button
+              type="button"
+              className={`hero-photo ${photoClear ? 'is-clear' : ''}`}
+              aria-pressed={photoClear}
+              onClick={() => setPhotoClear((c) => !c)}
+            >
               <img src={person.photo} alt={`Portrait of ${person.fullName}`} width="960" height="1200" fetchPriority="high" />
-              {/* A grey, blurred copy on top. It fades away on hover (see .hero-photo-veil). */}
+              {/* A grey, blurred copy on top, which fades away (see .hero-photo-veil). */}
               <img className="hero-photo-veil" src={person.photo} alt="" width="960" height="1200" />
-            </div>
+              <span className="hero-photo-hint" aria-hidden="true">
+                Tap to see
+              </span>
+            </button>
           )}
-          {/* Margin notes: only for a mouse. Touch and keyboard users get the evidence list. */}
-          {fancy && (
+          {/* Margin notes. Keyboard and screen reader users get the evidence list. */}
+          {!reduced && (
             <div className="margin" aria-hidden="true">
               <AnimatePresence initial={false}>
                 {active !== null && (

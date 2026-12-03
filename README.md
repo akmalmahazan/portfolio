@@ -31,7 +31,7 @@ Every piece of text on the site lives in `src/data.js`. You never need to open a
 | Change the intro paragraph or its evidence notes | `hero.intro`. Plain strings are normal text. `{ claim, note }` makes a numbered claim with a margin note. `{ mark }` gets the yellow highlighter. |
 | Change a section heading | `sections.work.heading` etc. `mark` is the phrase inside the heading that gets highlighted. |
 | Edit a project | the matching object in `projects` |
-| Add a project | copy a whole `{ ... }` block in `projects`, give it a new unique `id`. Every project gets a card and a page; `featured: true` also lists it in the Work menu. |
+| Add a project | copy a whole `{ ... }` block in `projects`, give it a new unique `id`. Every project gets a card and a page. |
 | Change the moving "Tech stack" row | `techStack`. By default it's built from your projects' `stack` lists, so it only shows tools you used. Replace it with your own array if you prefer, and update `sections.stack.lede`. |
 | Add a certification or course | add an object to `credentials`, with `kind: 'certification'` or `kind: 'course'` |
 | Add a verify link to a credential | set its `verify: 'https://...'`. A "Show credential ↗" button appears. |
@@ -85,8 +85,8 @@ For a credential, the `logo` field in `data.js` picks the company logo shown bes
 
 ## The footer scene
 
-Penang at sunset, drawn in dots: Komtar, the Penang Bridge and Kek Lok Si. It's two small pictures:
-`public/penang.png` (the view) and `public/palms.png` (the palm trees, kept at the screen's edges and hidden on phones).
+Penang at sunset, drawn in dots: the Penang Bridge with Penang Hill behind it. It's two small pictures:
+`public/penang.png` (the view) and `public/palms.png` (the palm trees, kept at the screen's edges), each with a narrower `-phone` version.
 Each dot is 1 pixel, or 2 on wide screens, so keep the sizes in `.penang` (`styles.css`) whole multiples of the picture size.
 
 The text and links above it are in `footer` in `data.js`.
@@ -145,7 +145,7 @@ src/
     scroll.js          Lenis smooth scrolling + "scroll to section with nav offset"
     media.js           hooks for media queries (mouse vs touch, reduced motion)
   components/
-    Nav.jsx            sticky nav, Work dropdown, mobile menu, resume link
+    Nav.jsx            sticky nav, mobile menu, resume link
     Hero.jsx           name, claims with margin notes, reading lamp
     Work.jsx           project cards with tilt
     Illustrations.jsx  drawn previews + screenshot fallback logic

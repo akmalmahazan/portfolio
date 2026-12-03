@@ -6,7 +6,7 @@
 const SHOT_EVERY = 0.5 // seconds between shots
 const SHOT_SPEED = 240 // px per second
 const EDGE = 16 // px kept free at each side, so the wings fit under the first and last column
-const SHADES = [0.34, 0.54, 0.78, 1] // how yellow each level is
+export const SHADES = [0.34, 0.54, 0.78, 1] // how yellow each level is
 
 // Right half of the plane, nose up. The left half is its mirror.
 const HALF = [[0, -1], [0.13, -0.6], [0.16, -0.18], [0.86, 0.34], [0.86, 0.54], [0.16, 0.34], [0.13, 0.64], [0.38, 0.84], [0.38, 0.98], [0, 0.88]]

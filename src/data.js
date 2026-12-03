@@ -100,11 +100,9 @@ export const sections = {
 //        Empty → a drawn illustration is shown instead.
 // illustration: which drawn illustration to use when there is no image.
 // story: [heading, text] pairs, shown as rows on the project page.
-// featured: true → also listed in the Work menu at the top of the site.
 export const projects = [
   {
     id: 'mailshield',
-    featured: true,
     label: 'Final-year project',
     title: 'MailShield AI',
     short:
@@ -139,7 +137,6 @@ export const projects = [
   },
   {
     id: 'soc-lab',
-    featured: true,
     label: 'Side project',
     title: 'SOC home lab',
     short:
@@ -178,7 +175,6 @@ export const projects = [
   },
   {
     id: 'contribution-bot',
-    featured: true,
     label: 'Community tool',
     title: 'Contribution tracker bot',
     short: 'A Telegram bot that tracks monthly contributions for a 37-member community program.',
@@ -362,9 +358,6 @@ export const projects = [
     ],
   },
 ]
-
-// The ones in the Work menu. (The home page shows every project.)
-export const featuredProjects = projects.filter((p) => p.featured)
 
 // ─── Tech stack (the scrolling row of logos) ─────────────────
 // Built from the projects' stack lists above, each tool once, so it only
