@@ -134,6 +134,11 @@ The site uses hash URLs (`#case-mailshield`), so it needs **no server configurat
    - Output directory: `dist`
 4. Click **Deploy**. Every later `git push` redeploys automatically.
 
+### Security headers
+
+`vercel.json` sets security headers. One of them, `Content-Security-Policy`, lists the outside sites the page may use.
+If you add something from a new site (an image, font, video or API), add that site there too, or browsers will block it on the live site.
+
 Netlify works the same way: build command `npm run build`, publish directory `dist`.
 
 ## How the code is organised
