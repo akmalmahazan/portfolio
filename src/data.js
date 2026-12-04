@@ -15,7 +15,7 @@ export const person = {
   github: 'https://github.com/akmalmahazan',
   linkedin: 'https://www.linkedin.com/in/akmal-arif-mahazan',
   githubUser: 'akmalmahazan',
-  location: 'Permatang Pauh, Penang, Malaysia',
+  location: 'Selangor, Malaysia',
   degree: 'BSc Computer Science (Computer Systems & Networking)',
   university: 'UMPSA (Universiti Malaysia Pahang Al-Sultan Abdullah)',
   photo: '/akmal.webp', // in the public folder; '' hides it
@@ -50,7 +50,7 @@ export const hero = {
   evidenceButtonOpen: 'Hide the evidence',
   primaryAction: 'See selected work',
   facts: [
-    'Based in Permatang Pauh, Penang',
+    'Based in Selangor',
     'BSc Computer Science (Computer Systems & Networking), UMPSA',
   ],
 }
@@ -89,7 +89,7 @@ export const sections = {
     label: 'Contact',
     heading: 'Got a SOC, network or cloud team that takes interns?',
     mark: 'takes interns',
-    lede: "I'm open to industrial training from 22 Feb to 7 Aug 2027, in a SOC, network or cloud team, in the Klang Valley, Penang or Kedah.",
+    lede: "I'm open to industrial training from 22 Feb to 7 Aug 2027, in a SOC, network or cloud team, in KL, Selangor, Penang or Kedah.",
   },
 }
 
