@@ -19,6 +19,7 @@ export const person = {
   degree: 'BSc Computer Science (Computer Systems & Networking)',
   university: 'UMPSA (Universiti Malaysia Pahang Al-Sultan Abdullah)',
   photo: '/akmal.webp', // in the public folder; '' hides it
+  photoSmall: '/akmal-480.webp', // same portrait, 480px wide, for phones
   timeZone: 'Asia/Kuala_Lumpur',
   timeZoneLabel: 'MYT',
   // The PDF in the public folder. Set to '' to show "Resume (soon)" instead.

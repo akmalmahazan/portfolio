@@ -23,7 +23,7 @@ export function ProjectPage({ project }) {
   return (
     <article className="case" aria-labelledby="page-title">
       <div className="wrap">
-        <Reveal i={0}>
+        <Reveal initial={false} i={0}>
           <a className="back-link" href="#work" onClick={linkHandler('#work')}>
             <span aria-hidden="true" className="back-arrow">←</span>
             All projects
@@ -31,17 +31,17 @@ export function ProjectPage({ project }) {
         </Reveal>
 
         <header className="case-head">
-          <Reveal as="p" i={1} className="pill">
+          <Reveal initial={false} as="p" i={1} className="pill">
             {project.label}
           </Reveal>
-          <Reveal as="h1" i={2} id="page-title" tabIndex={-1} className="case-title">
+          <Reveal initial={false} as="h1" i={2} id="page-title" tabIndex={-1} className="case-title">
             {project.title}
           </Reveal>
-          <Reveal as="p" i={3} className="case-short">
+          <Reveal initial={false} as="p" i={3} className="case-short">
             {project.short}
           </Reveal>
           {(project.live || project.repo) && (
-            <Reveal i={4} className="case-actions">
+            <Reveal initial={false} i={4} className="case-actions">
               {project.live && (
                 <Magnetic href={project.live} target="_blank" rel="noopener noreferrer" className="btn-primary" data-cursor="visit">
                   Live site ↗<span className="visually-hidden"> (opens in a new tab)</span>

@@ -94,20 +94,22 @@ export function Hero() {
 
       <div className="wrap hero-inner">
         <div className="hero-main">
-          <Reveal as="p" className="status" i={0}>
+          {/* initial={false}: the first screen shows at once instead of fading in,
+              so the browser can paint it before the JavaScript finishes (faster LCP). */}
+          <Reveal initial={false} as="p" className="status" i={0}>
             <span className="status-dot" aria-hidden="true" />
             {hero.status}
           </Reveal>
 
-          <Reveal as="h1" i={1} id="page-title" tabIndex={-1} className="hero-name">
+          <Reveal initial={false} as="h1" i={1} id="page-title" tabIndex={-1} className="hero-name">
             {person.heroName}
           </Reveal>
 
-          <Reveal i={2}>
+          <Reveal initial={false} i={2}>
             <p className="hero-intro">{paragraph}</p>
           </Reveal>
 
-          <Reveal i={3} className="hero-actions">
+          <Reveal initial={false} i={3} className="hero-actions">
             <Magnetic href="#work" className="btn-primary" onClick={linkHandler('#work')}>
               {hero.primaryAction}
             </Magnetic>
@@ -149,14 +151,14 @@ export function Hero() {
             </AnimatePresence>
           </div>
 
-          <Reveal as="ul" i={4} className="hero-facts">
+          <Reveal initial={false} as="ul" i={4} className="hero-facts">
             {hero.facts.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </Reveal>
         </div>
 
-        <Reveal i={2} className="hero-side">
+        <Reveal initial={false} i={2} className="hero-side">
           {person.photo && (
             // Blurred until hovered, tapped or pressed with the keyboard.
             <button
@@ -165,9 +167,9 @@ export function Hero() {
               aria-pressed={photoClear}
               onClick={() => setPhotoClear((c) => !c)}
             >
-              <img src={person.photo} alt={`Portrait of ${person.fullName}`} width="960" height="1200" fetchPriority="high" />
+              <img src={person.photo} srcSet={`${person.photoSmall} 480w, ${person.photo} 960w`} sizes="(min-width: 1000px) 378px, 146px" alt={`Portrait of ${person.fullName}`} width="960" height="1200" fetchPriority="high" />
               {/* A grey, blurred copy on top, which fades away (see .hero-photo-veil). */}
-              <img className="hero-photo-veil" src={person.photo} alt="" width="960" height="1200" />
+              <img className="hero-photo-veil" src={person.photo} srcSet={`${person.photoSmall} 480w, ${person.photo} 960w`} sizes="(min-width: 1000px) 378px, 146px" alt="" width="960" height="1200" />
               <span className="hero-photo-hint" aria-hidden="true">
                 Tap to see
               </span>

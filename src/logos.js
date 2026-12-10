@@ -133,11 +133,11 @@ const ICONS = {
 //   ratio:    width ÷ height of the image, so space is reserved before it loads
 //   wordmark: true when the logo is the name written out; it then replaces the text
 const FILES = {
-  wazuh: { src: '/logos/wazuh.png', ratio: 332 / 72, wordmark: true },
-  suricata: { src: '/logos/suricata.png', ratio: 154 / 128 },
-  abuseipdb: { src: '/logos/abuseipdb.png', ratio: 1 },
-  nmap: { src: '/logos/nmap.png', ratio: 168 / 90 },
-  sqlmap: { src: '/logos/sqlmap.png', ratio: 1 },
+  wazuh: { src: '/logos/wazuh.webp', ratio: 332 / 72, wordmark: true },
+  suricata: { src: '/logos/suricata.webp', ratio: 154 / 128 },
+  abuseipdb: { src: '/logos/abuseipdb.webp', ratio: 1 },
+  nmap: { src: '/logos/nmap.webp', ratio: 168 / 90 },
+  sqlmap: { src: '/logos/sqlmap.webp', ratio: 1 },
   prtg: { src: '/logos/prtg.svg', ratio: 368 / 285 },
 }
 
