@@ -10,6 +10,9 @@
     />
     <meta name="theme-color" content="#F3EFE6" />
     <meta name="color-scheme" content="light" />
+    <!-- A project link (#case-…) is drawn by JavaScript, so hide the pre-built home page
+         until then (main.jsx removes the class). Its hash is allowed in vercel.json's CSP. -->
+    <script>if (location.hash.indexOf('#case-') === 0) document.documentElement.classList.add('is-case')</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   </head>

@@ -19,7 +19,7 @@ function subscribe(cb) {
 }
 
 export function useHash() {
-  return useSyncExternalStore(subscribe, () => window.location.hash, () => '')
+  return useSyncExternalStore(subscribe, () => window.location.hash, () => (typeof window === 'undefined' ? '' : window.location.hash))
 }
 
 export const projectHash = (id) => `#case-${id}`

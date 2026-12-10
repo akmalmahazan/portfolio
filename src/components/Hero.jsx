@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { hero, person } from '../data.js'
-import { FINE_POINTER, useMediaQuery, useReducedMotionPref } from '../lib/media.js'
+import { FINE_POINTER, useHydrated, useMediaQuery, useReducedMotionPref } from '../lib/media.js'
 import { linkHandler } from '../lib/router.js'
 import { Magnetic } from './Magnetic.jsx'
 import { Mark } from './Mark.jsx'
@@ -30,7 +30,10 @@ export function Hero() {
   const activeRef = useRef(null)
 
   const [nearest, setNearest] = useState(null) // index of the claim nearest the mouse or finger
-  const active = nearest ?? (hasMouse ? null : 0) // touch screens start with the first note showing
+  const hydrated = useHydrated()
+  // Touch screens start with the first note showing; the pre-built page shows none,
+  // since it can't know yet whether there's a mouse.
+  const active = nearest ?? (hydrated && !hasMouse ? 0 : null)
   const [photoClear, setPhotoClear] = useState(false)
   const [lampOn, setLampOn] = useState(false)
   const [showAll, setShowAll] = useState(false)

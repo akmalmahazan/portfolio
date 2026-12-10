@@ -1,20 +1,23 @@
 import { useEffect, useState } from 'react'
 import { footer, person } from '../data.js'
+import { useHydrated } from '../lib/media.js'
 import { linkHandler } from '../lib/router.js'
 import { Logo } from './Logo.jsx'
 
 // Live clock in Malaysia time, updated at the start of each minute.
+// It starts empty and is filled in the browser: the pre-built HTML (scripts/prerender.mjs)
+// would otherwise carry the build time and not match.
 function Clock() {
   const fmt = () =>
     new Intl.DateTimeFormat('en-GB', { timeZone: person.timeZone, hour: '2-digit', minute: '2-digit' }).format(new Date())
-  const [time, setTime] = useState(fmt)
+  const [time, setTime] = useState('--:--')
   useEffect(() => {
     let t
     const tick = () => {
       setTime(fmt())
       t = setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50)
     }
-    t = setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50)
+    tick()
     return () => clearTimeout(t)
   }, [])
   return (
@@ -33,6 +36,7 @@ function ResumeIcon() {
 }
 
 export function Footer() {
+  const hydrated = useHydrated() // the year is filled in the browser, like the clock
   const elsewhere = [
     { name: 'GitHub', href: person.github, icon: <Logo name="GitHub" size={16} mono /> },
     { name: 'LinkedIn', href: person.linkedin, icon: <Logo name="LinkedIn" size={16} mono /> },
@@ -79,7 +83,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} {person.name}. {footer.builtWith}.
+            © {hydrated ? new Date().getFullYear() : null} {person.name}. {footer.builtWith}.
           </p>
           <Clock />
         </div>

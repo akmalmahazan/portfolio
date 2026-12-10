@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { songs, songVolume } from '../data.js'
+import { useHydrated } from '../lib/media.js'
 
 const YOUTUBE = 'https://www.youtube-nocookie.com'
 const ENDED = 0
@@ -17,6 +18,7 @@ const videoId = (link) => link.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1]
 // YouTube requires its video to stay visible while it plays, so closing the list
 // during a song shrinks it to a mini player in the corner.
 export function Songs() {
+  const hydrated = useHydrated() // the panel is portalled into <body>, which only exists in the browser
   const [view, setView] = useState('closed') // closed | open | mini
   const open = view === 'open'
   const [loaded, setLoaded] = useState(false)
@@ -138,7 +140,7 @@ export function Songs() {
         </svg>
       </button>
       {/* In <body>, because the nav bar's transform would trap position: fixed. */}
-      {createPortal(
+      {hydrated && createPortal(
         <section id="songs" ref={panelRef} className={`songs-panel is-${view}`} aria-label="Songs" data-lenis-prevent>
           <ul className="songs-list">
             {songs.map((s, i) => (

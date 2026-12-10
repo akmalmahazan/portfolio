@@ -2549,3 +2549,8 @@ button {
     display: none;
   }
 }
+
+/* A project link hides the pre-built home page until JavaScript draws the project (see index.html). */
+.is-case #root {
+  visibility: hidden;
+}

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { person } from '../data.js'
 import { linkHandler } from '../lib/router.js'
-import { useMediaQuery } from '../lib/media.js'
+import { useHydrated, useMediaQuery } from '../lib/media.js'
 import { lockScroll } from '../lib/scroll.js'
 import { EASE_OUT } from './Reveal.jsx'
 import { Songs } from './Songs.jsx'
@@ -77,6 +77,7 @@ function ResumeLink({ className = 'nav-link', onNavigate }) {
 // ─── Mobile menu sheet (below 860px) ─────────────────────────
 
 function MobileMenu({ current }) {
+  const hydrated = useHydrated() // the sheet is portalled into <body>, which only exists in the browser
   const [open, setOpen] = useState(false)
   const btnRef = useRef(null)
   const sheetRef = useRef(null)
@@ -122,7 +123,13 @@ function MobileMenu({ current }) {
     }
   }, [open])
 
-  const go = (hash) => linkHandler(hash, () => close())
+  // Unlock scrolling before the jump: the effect cleanup that unlocks runs too late,
+  // after navigate() has already tried to scroll the locked page.
+  const go = (hash) =>
+    linkHandler(hash, () => {
+      lockScroll(false)
+      close()
+    })
 
   return (
     <>
@@ -138,7 +145,7 @@ function MobileMenu({ current }) {
       </button>
       {/* Rendered into <body> through a portal: the nav bar uses a transform, and a
           transformed parent would trap position: fixed children inside it. */}
-      {createPortal(
+      {hydrated && createPortal(
       <AnimatePresence>
         {open && (
           <>

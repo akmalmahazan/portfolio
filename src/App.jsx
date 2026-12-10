@@ -16,7 +16,8 @@ import { ProjectPage } from './components/ProjectPage.jsx'
 import { TechStack } from './components/TechStack.jsx'
 import { Work } from './components/Work.jsx'
 
-const HOME_TITLE = document.title
+// The home title comes from index.html (no document while the page is pre-built).
+const HOME_TITLE = typeof document === 'undefined' ? '' : document.title
 
 export default function App() {
   useSmoothScroll()

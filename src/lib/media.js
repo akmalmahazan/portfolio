@@ -14,6 +14,13 @@ export function useMediaQuery(query) {
   )
 }
 
+// useHydrated: false while the page is pre-built and during hydration, true in the browser after.
+// Use it to hold back anything that needs document (portals) so the pre-built HTML matches.
+const noop = () => () => {}
+export function useHydrated() {
+  return useSyncExternalStore(noop, () => true, () => false)
+}
+
 export const FINE_POINTER = '(hover: hover) and (pointer: fine)'
 export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
