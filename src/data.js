@@ -376,6 +376,15 @@ export const techStack = [...new Set(projects.flatMap((p) => p.stack))]
 export const credentials = [
   {
     kind: 'certification',
+    title: 'Oracle Cloud Infrastructure Certified Architect Associate',
+    issuer: 'Oracle',
+    logo: 'Oracle',
+    date: 'Dec 2026',
+    valid: 'Valid to Dec 2028',
+    verify: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=FE19972A0FFE9E574FE0FC4509EF65BE1072868281D20CD693A8C19BF244A72A',
+  },
+  {
+    kind: 'certification',
     title: 'Oracle Cloud Infrastructure 2025 Certified Foundations Associate',
     issuer: 'Oracle',
     logo: 'Oracle',
