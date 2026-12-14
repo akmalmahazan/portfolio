@@ -145,3 +145,12 @@ src/
 - Every hover style is inside a `(hover: hover) and (pointer: fine)` media query, so phones never get stuck hover states.
 - Colours were checked against WCAG AA with the contrast formula. If you change a colour in `:root`,
   check it again, for example with the WebAIM contrast checker.
+
+## License
+
+The code is under the [MIT License](LICENSE). These files are not covered by it:
+
+- **Landscape photos** (`smoke`, `ridges` and `desolation` in `public/img/`): CC BY-SA 4.0, by the photographers credited in the site's footer.
+- **Background song** (`public/background-song.mp3`): belongs to its copyright owners.
+- **Company logos** (`public/logos/` and the tech stack row): trademarks of their owners.
+- **My photo, resume and project screenshots**: please don't reuse them.
