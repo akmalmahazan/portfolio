@@ -92,7 +92,7 @@ The menu's "Resume" link opens it in a new tab. To hide the link, set `person.re
 
 ## Change your photo
 
-Replace `public/akmal.webp` (960 × 1200) and `public/akmal-480.webp` (480 × 600).
+Replace `public/akmal-cut.webp` (960 × 960) and `public/akmal-cut-480.webp` (480 × 480). Both need a transparent background,
 
 ## Deploy on Vercel
 

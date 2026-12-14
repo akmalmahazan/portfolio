@@ -69,7 +69,7 @@ export function Hero() {
 export function About() {
   return (
     <section className="about container" aria-labelledby="h-about">
-      <Print className="portrait" srcSet="/akmal-480.webp 480w, /akmal.webp 960w" sizes="(max-width: 50rem) 92vw, 36vw" src="/akmal.webp" width="960" height="1200" alt="Akmal Arif, smiling, in glasses, a dark suit and a tie" />
+      <Print className="portrait" srcSet="/akmal-cut-480.webp 480w, /akmal-cut.webp 960w" sizes="(max-width: 50rem) 92vw, 46vw" src="/akmal-cut.webp" width="960" height="960" alt="Akmal Arif, smiling, in glasses, a dark suit and a tie" />
       <div>
         <h2 id="h-about">Networks first, then keeping them safe</h2>
         <p className="lead">I’m in my final year at UMPSA, studying computer systems and networking. I set up networks and servers, build web tools, and learn how to keep them secure, on site and in the cloud.</p>
