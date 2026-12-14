@@ -65,7 +65,7 @@ export function Logo({ name, size = 14, mono = false, fallback = true, className
 
 // Logo + name. When the logo is a wordmark (the name written out, like Wazuh's),
 // the wordmark replaces the text and the name stays available to screen readers.
-export function LogoName({ name, size = 14, mono = false }) {
+export function LogoName({ name, size = 14, mono = false, fallback = true }) {
   const logo = findLogo(name)
   if (logo?.wordmark) {
     return (
@@ -77,7 +77,7 @@ export function LogoName({ name, size = 14, mono = false }) {
   }
   return (
     <>
-      <Logo name={name} size={size} mono={mono} />
+      <Logo name={name} size={size} mono={mono} fallback={fallback} />
       {name}
     </>
   )

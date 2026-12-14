@@ -96,6 +96,8 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .facts > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md) 0; border-top: 1px solid var(--color-rule); }
 .facts dt { color: var(--color-muted); }
 .facts dd { margin: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); }
+.tools li { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 1.6em; }
 
 /* About */
 .about { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: end; padding-block: var(--section-gap); }

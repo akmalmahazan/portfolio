@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { mailshieldResults, projects } from '../data.js'
 import { linkHandler, projectHash } from '../lib/router.js'
+import { LogoName } from './Logo.jsx'
 import { Out } from './Out.jsx'
 import { Preview } from './Photos.jsx'
 
@@ -72,7 +73,11 @@ export function ProjectPage({ project }) {
         <Fact label="Role">{project.role}</Fact>
         <Fact label="When">{project.when}</Fact>
         <Fact label="Status">{project.status}</Fact>
-        <Fact label="Built with">{project.stack.join(', ')}</Fact>
+        <Fact label="Built with">
+          <ul className="tools">
+            {project.stack.map((name) => <li key={name}><LogoName name={name} size={24} fallback={false} /></li>)}
+          </ul>
+        </Fact>
       </dl>
       {project.story.map(([heading, text]) => (
         <section className="story" key={heading}>
