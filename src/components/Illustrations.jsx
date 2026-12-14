@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 
 // One drawing for each project that has no screenshot. They all share the site's
-// world: the same night ridges and lookout huts, pale lines, and one amber light.
+// world: the same night ridges and lookout huts, pale lines, and one yellow light.
 const W = 640
 const H = 360
 const ease = [0.16, 1, 0.3, 1]
@@ -91,7 +91,7 @@ function Signal() {
       <Draw d="M150 124 Q320 20 490 124" className="line dash" />
       <motion.g initial={{ opacity: 0, x: -110, y: 34 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={once} transition={{ duration: 1.2, delay: 0.2, ease }}>
         <rect x="302" y="58" width="36" height="28" fill="var(--color-accent)" />
-        <path d="M309 58 V50 a11 11 0 0 1 22 0 V58" className="line amber" />
+        <path d="M309 58 V50 a11 11 0 0 1 22 0 V58" className="line lit" />
         <path d="M320 68 V76" stroke="var(--night-1)" strokeWidth="3" />
       </motion.g>
     </Scene>

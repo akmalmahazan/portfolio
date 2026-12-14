@@ -2,7 +2,7 @@
 
 A one-page portfolio with a page per project, built with Vite + React, Motion and Lenis.
 Design direction: fire lookouts above the clouds, the people who keep an eye on things.
-Dark, black and white landscapes, one amber accent (`--color-accent` at the top of `src/styles.css`),
+Grey, silver and yellow, black and white landscapes, one accent (`--color-accent` at the top of `src/styles.css`),
 and the Plus Jakarta Sans typeface (SIL Open Font License).
 
 ## Run it

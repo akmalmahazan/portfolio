@@ -1,6 +1,6 @@
 /* Hallmark · shape: Marquee Hero · genre: atmospheric · theme: Darkroom, display changed to Plus Jakarta Sans at the user's request (deal pick from 10, seed b04c) · job: hire · draw: 5535f5
- * hero: Ledge · nav: banner over a sticky bar · footer: colophon block · imagery: library photographs, credited; the user's own portrait and screenshots; a drawn series · signature: a real lookout above real wildfire smoke, his full name set across it · darkroom: amber
- * axes: dark/display-geometric/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+ * hero: Ledge · nav: banner over a sticky bar · footer: colophon block · imagery: library photographs, credited; the user's own portrait and screenshots; a drawn series · signature: a real lookout above real wildfire smoke, his full name set across it · palette: grey, silver, yellow, at the user's request
+ * axes: dark/display-geometric/chromatic-yellow · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, nine projects is a lot of pictures; only three sizes are used and the first one leads */
 /* Hallmark · waive 83 · three photographs as section backgrounds, none in a grid · the brief asked for the picture to be the background of the page */
 
@@ -14,12 +14,13 @@
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 600ms;
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap: 144px;
   --z-player: 200; --z-nav: 300; --z-toast: 500;
-  --color-paper: oklch(12.5% 0.008 55); --color-paper-2: oklch(16% 0.009 55); --color-paper-3: oklch(20.5% 0.01 55);
-  --color-ink: oklch(92% 0.012 78); --color-ink-2: oklch(80% 0.012 75); --color-muted: oklch(66% 0.012 65);
-  --color-rule: oklch(29% 0.01 55);
-  --color-accent: oklch(73% 0.15 58); --color-accent-ink: oklch(12.5% 0.008 55);
+  /* Three colours: grey (and its shades) leads, silver for words, yellow only for what matters most. */
+  --color-paper: oklch(25% 0.004 260); --color-paper-2: oklch(28.5% 0.005 260); --color-paper-3: oklch(33% 0.005 260);
+  --color-ink: oklch(91% 0.004 260); --color-ink-2: oklch(82% 0.005 260); --color-muted: oklch(74% 0.006 260);
+  --color-rule: oklch(41% 0.006 260);
+  --color-accent: oklch(89% 0.165 101); --color-accent-ink: oklch(21% 0.004 260);
   /* The drawings: sky, far ridge, near ridge, roof */
-  --night-1: oklch(23% 0.011 55); --night-2: oklch(33% 0.013 58); --night-3: oklch(16% 0.009 55); --night-4: oklch(42% 0.014 60);
+  --night-1: oklch(34% 0.005 260); --night-2: oklch(43% 0.006 260); --night-3: oklch(28.5% 0.005 260); --night-4: oklch(52% 0.006 260);
   --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 /* Wide enough at the sides for the record player to sit beside the text, not on it. */
@@ -79,7 +80,7 @@ img, svg { display: block; max-width: 100%; height: auto; }
 /* On a project page the drawing is three times bigger, so its lines get thinner. */
 @media (min-width: 50.01rem) { .case .scene .line { stroke-width: 1; } }
 .scene .dash { opacity: 0.6; }
-.scene .amber { stroke: var(--color-accent); opacity: 1; }
+.scene .lit { stroke: var(--color-accent); opacity: 1; }
 
 /* Hero */
 .hero { position: relative; display: flex; align-items: flex-end; min-height: max(100svh, 36rem); }
