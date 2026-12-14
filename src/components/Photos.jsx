@@ -1,29 +1,34 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { useReducedMotionPref } from '../lib/media.js'
+import { useFancyPointer, useReducedMotionPref } from '../lib/media.js'
+import { ColourBrush } from './ColourBrush.jsx'
 import { Illustration } from './Illustrations.jsx'
 
 const srcSet = (name, small, large) => `/img/${name}-${small}.webp ${small}w, /img/${name}-${large}.webp ${large}w`
 
 // A background photograph that moves slower than the page, so it feels far away.
+// With a mouse, moving over it brushes the photo's real colour back in.
 export function Backdrop({ name, alt, height, sizes, priority }) {
   const ref = useRef(null)
   const still = useReducedMotionPref()
+  const brush = useFancyPointer()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['-7%', '7%'])
   return (
     <div className="photo" ref={ref}>
-      <motion.img
-        style={{ y: still ? '0%' : y, scale: 1.16 }}
-        sizes={sizes}
-        srcSet={srcSet(name, 1280, 2560)}
-        src={`/img/${name}-2560.webp`}
-        width="2560"
-        height={height}
-        alt={alt}
-        fetchPriority={priority ? 'high' : undefined}
-        loading={priority ? undefined : 'lazy'}
-      />
+      <motion.div className="photo-layer" style={{ y: still ? '0%' : y, scale: 1.16 }}>
+        <img
+          sizes={sizes}
+          srcSet={srcSet(name, 1280, 2560)}
+          src={`/img/${name}-2560.webp`}
+          width="2560"
+          height={height}
+          alt={alt}
+          fetchPriority={priority ? 'high' : undefined}
+          loading={priority ? undefined : 'lazy'}
+        />
+        {brush && <ColourBrush src={`/img/${name}-colour.webp`} />}
+      </motion.div>
     </div>
   )
 }
