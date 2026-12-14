@@ -67,7 +67,7 @@ A project without a screenshot uses the drawing with the same `id` in `src/compo
 ## The landscape photos
 
 `smoke`, `ridges` and `desolation` in `public/img/` are from Wikimedia Commons (CC BY-SA 4.0).
-`name-colour.webp` is the same photo in colour (1920 wide). With a mouse, moving over a background brushes
+`name-colour.webp` is the same photo in colour (2560 wide). With a mouse, moving over a background brushes
 that colour in; see `src/components/ColourBrush.jsx`. Phones and tablets never download it.
 
 The licence requires the credits in the footer, so keep them while you use the photos.

@@ -44,7 +44,8 @@ export function ColourBrush({ src }) {
 
     // The same maths as CSS object-fit: cover with object-position, so both photos line up.
     function fit() {
-      scale = Math.min(window.devicePixelRatio || 1, 1.5)
+      // The layer is shown 1.16 times bigger (see Backdrop), so draw that much sharper. Capped to stay smooth.
+      scale = Math.min((window.devicePixelRatio || 1) * 1.16, 2)
       canvas.width = Math.round(canvas.offsetWidth * scale)
       canvas.height = Math.round(canvas.offsetHeight * scale)
       if (!photo.naturalWidth) return
@@ -71,6 +72,7 @@ export function ColourBrush({ src }) {
       if (last) stamp(last, 1)
       ctx.globalAlpha = 1
       ctx.globalCompositeOperation = 'source-in'
+      ctx.imageSmoothingQuality = 'high'
       ctx.drawImage(photo, cover.x, cover.y, cover.w, cover.h)
       if (trail.length) wake()
     }
