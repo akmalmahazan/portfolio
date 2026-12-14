@@ -1,0 +1,4 @@
+[style] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+path { stroke-dasharray: none !important; }
+.activity .panel, .repos-wait { display: none; }
+.turntable { display: none; }

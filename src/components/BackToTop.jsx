@@ -1,22 +1,19 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { scrollToY } from '../lib/scroll.js'
-import { EASE_OUT } from './Reveal.jsx'
 
-// Round button, bottom right. Appears after the first screen; the ring fills with scroll progress.
+// The round button, bottom right. It appears after the first screen, and its ring
+// fills up as you get further down the page.
 export function BackToTop() {
   const { scrollY, scrollYProgress } = useScroll()
   const [show, setShow] = useState(false)
-
-  useMotionValueEvent(scrollY, 'change', (v) => {
-    const next = v > window.innerHeight * 0.9
-    setShow((prev) => (prev === next ? prev : next))
-  })
+  useMotionValueEvent(scrollY, 'change', (y) => setShow(y > window.innerHeight * 0.9))
 
   function toTop() {
     scrollToY(0)
-    // Move keyboard focus back to the top of the page too.
-    document.getElementById('page-title')?.focus({ preventScroll: true })
+    // The button is about to disappear, so move keyboard focus to the top as well.
+    const target = document.getElementById('page-title') ?? document.getElementById('main')
+    target.focus({ preventScroll: true })
   }
 
   return (
@@ -30,15 +27,13 @@ export function BackToTop() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.15 } }}
-          transition={{ duration: 0.2, ease: EASE_OUT }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          <svg viewBox="0 0 48 48" aria-hidden="true" className="to-top-ring">
-            <circle cx="24" cy="24" r="22" className="to-top-track" />
-            <motion.circle cx="24" cy="24" r="22" className="to-top-progress" style={{ pathLength: scrollYProgress }} />
+          <svg className="to-top-ring" viewBox="0 0 52 52" aria-hidden="true">
+            <circle className="to-top-track" cx="26" cy="26" r="24" />
+            <motion.circle cx="26" cy="26" r="24" style={{ pathLength: scrollYProgress }} />
           </svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="to-top-arrow">
-            <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <svg className="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
         </motion.button>
       )}
     </AnimatePresence>

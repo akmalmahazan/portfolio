@@ -1,98 +1,63 @@
-import { useRef } from 'react'
-import { motion, useSpring } from 'motion/react'
-import { projects, sections } from '../data.js'
-import { useFancyPointer } from '../lib/media.js'
+import { motion } from 'motion/react'
+import { mailshieldResults, projects } from '../data.js'
 import { linkHandler, projectHash } from '../lib/router.js'
-import { Preview } from './Illustrations.jsx'
-import { LogoName } from './Logo.jsx'
-import { Magnetic } from './Magnetic.jsx'
-import { Reveal } from './Reveal.jsx'
-import { SectionHeading } from './SectionHeading.jsx'
+import { Out } from './Out.jsx'
+import { Preview } from './Photos.jsx'
 
-const TILT = 4 // max degrees
-const SPRING = { stiffness: 180, damping: 20, mass: 0.6 }
-
-function ProjectCard({ project }) {
-  const fancy = useFancyPointer()
-  const ref = useRef(null)
-  const rotateX = useSpring(0, SPRING)
-  const rotateY = useSpring(0, SPRING)
-
-  function onPointerMove(e) {
-    if (!fancy || e.pointerType !== 'mouse') return
-    const r = ref.current.getBoundingClientRect()
-    const px = (e.clientX - r.left) / r.width // 0..1
-    const py = (e.clientY - r.top) / r.height
-    rotateY.set((px - 0.5) * 2 * TILT)
-    rotateX.set(-(py - 0.5) * 2 * TILT)
-    // The sheen reads these CSS variables, so it follows the pointer without a re-render.
-    ref.current.style.setProperty('--sx', `${px * 100}%`)
-    ref.current.style.setProperty('--sy', `${py * 100}%`)
-  }
-  function onPointerLeave() {
-    rotateX.set(0)
-    rotateY.set(0)
-  }
-
+// The link's ::after covers the whole card, so a click anywhere opens the project's page.
+function ReadMore({ project }) {
   const hash = projectHash(project.id)
   return (
-    <motion.article
-      ref={ref}
+    <a id={`read-${project.id}`} className="read" href={hash} onClick={linkHandler(hash)}>
+      Read more<span className="visually-hidden"> about {project.title}</span>
+    </a>
+  )
+}
+
+function Card({ project, sizes }) {
+  return (
+    <motion.li
       className="card"
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      aria-labelledby={`card-title-${project.id}`}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="card-sheen" aria-hidden="true" />
-      <Preview project={project} />
-      <div className="card-body">
-        <p className="pill">{project.label}</p>
-        <h3 id={`card-title-${project.id}`} className="card-title">
-          {project.title}
-        </h3>
-        <p className="card-short">{project.short}</p>
-        {project.stack.length > 0 && <ul className="chips" aria-label="Stack">
-          {project.stack.slice(0, 4).map((s) => (
-            <li key={s} className="chip">
-              <LogoName name={s} />
-            </li>
-          ))}
-        </ul>}
-        <div className="card-actions">
-          <a
-            id={`read-${project.id}`}
-            className="text-link"
-            href={hash}
-            data-cursor="read"
-            onClick={linkHandler(hash)}
-          >
-            Read more<span className="visually-hidden"> about {project.title}</span>
-          </a>
-          {project.live && (
-            <Magnetic href={project.live} target="_blank" rel="noopener noreferrer" className="btn-ghost btn-small" data-cursor="visit">
-              Live site ↗<span className="visually-hidden"> (opens in a new tab)</span>
-            </Magnetic>
-          )}
-        </div>
-      </div>
-    </motion.article>
+      <Preview project={project} sizes={sizes} />
+      <h3>{project.title}</h3>
+      <p>{project.short}</p>
+      <p className="card-links">
+        <ReadMore project={project} />
+        {project.live && <Out href={project.live}>Open the site</Out>}
+      </p>
+    </motion.li>
   )
 }
 
 export function Work() {
+  const [first, ...rest] = projects
   return (
-    <section id="work" className="section" tabIndex={-1} aria-labelledby="work-heading">
-      <div className="wrap">
-        <SectionHeading id="work-heading" data={sections.work} />
-        <ul className="cards">
-          {projects.map((p, i) => (
-            <Reveal as="li" key={p.id} i={i % 3} className="cards-item">
-              <ProjectCard project={p} />
-            </Reveal>
-          ))}
-        </ul>
-      </div>
+    <section className="work container" id="work" tabIndex={-1} aria-labelledby="h-work">
+      <h2 id="h-work">Things I&nbsp;built</h2>
+      <article className="card card-first">
+        <Preview project={first} sizes="(max-width: 90rem) 94vw, 82rem" />
+        <div className="card-first-text">
+          <div>
+            <h3>{first.title}</h3>
+            <p className="lead">{first.short}</p>
+            <p className="card-links"><ReadMore project={first} /></p>
+          </div>
+          <p className="result">
+            <strong>{mailshieldResults.figure}</strong> {mailshieldResults.text}
+          </p>
+        </div>
+      </article>
+      <ul className="cards cards-2">
+        {rest.slice(0, 2).map((p) => <Card key={p.id} project={p} sizes="(max-width: 50rem) 94vw, 41rem" />)}
+      </ul>
+      <ul className="cards cards-3">
+        {rest.slice(2).map((p) => <Card key={p.id} project={p} sizes="(max-width: 50rem) 94vw, 27rem" />)}
+      </ul>
     </section>
   )
 }

@@ -45,7 +45,8 @@ export function scrollToSection(id, { immediate = false, focus = true } = {}) {
   if (!el) return false
   measure()
   if (lenis) {
-    lenis.scrollTo(el, { offset: -NAV_OFFSET, immediate, force: true })
+    // Lenis reads the same offset from scroll-padding-top in styles.css.
+    lenis.scrollTo(el, { immediate, force: true })
   } else {
     const top = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET
     window.scrollTo({ top, behavior: 'auto' })

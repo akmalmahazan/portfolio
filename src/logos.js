@@ -6,11 +6,11 @@
 // single SVG path on a 24×24 grid plus the brand's own colour.
 // Brands remain the trademarks of their owners.
 //
-// Wazuh, Suricata, AbuseIPDB, Nmap, sqlmap and PRTG use official logo files in public/logos/.
-// No logo is set yet for: NLTK, LIME, SHAP.
+// Wazuh, Suricata, AbuseIPDB, Nmap, sqlmap, PRTG and SHAP use official logo files in public/logos/.
+// SHAP's is the white version from its GitHub repository. No logo is set for NLTK and LIME: neither has an official one.
 // Adding a logo that Simple Icons doesn't have:
-//   1. Save the official file in public/logos/, e.g. public/logos/shap.png
-//   2. Add a line to FILES below:  shap: { src: '/logos/shap.png', ratio: 1 },
+//   1. Save the official file in public/logos/, e.g. public/logos/lime.png
+//   2. Add a line to FILES below:  lime: { src: '/logos/lime.png', ratio: 1 },
 // Until then, the site shows a small dashed letter placeholder instead of
 // inventing a logo.
 // ─────────────────────────────────────────────────────────────
@@ -133,6 +133,7 @@ const ICONS = {
 //   ratio:    width ÷ height of the image, so space is reserved before it loads
 //   wordmark: true when the logo is the name written out; it then replaces the text
 const FILES = {
+  shap: { src: '/logos/shap.png', ratio: 300 / 504 },
   wazuh: { src: '/logos/wazuh.webp', ratio: 332 / 72, wordmark: true },
   suricata: { src: '/logos/suricata.webp', ratio: 154 / 128 },
   abuseipdb: { src: '/logos/abuseipdb.webp', ratio: 1 },

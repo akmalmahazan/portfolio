@@ -1,11 +1,17 @@
 import { findLogo } from '../logos.js'
 
+// Some brands are black or navy, which would vanish on this dark page. Those are drawn
+// in the page's pale ink, as the brands do themselves on dark backgrounds.
+function brandOnDark(hex) {
+  const [r, g, b] = [0, 2, 4].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.11 ? 'var(--color-ink)' : `#${hex}`
+}
+
 // A small logo for a tool, platform or company, looked up by name.
 //   mono:     draw it in the surrounding text colour (used inside buttons)
 //   fallback: when there is no official logo, show a dashed letter placeholder
 //             (false = show nothing)
-// The brand colour is passed as the CSS variable --brand, so CSS can decide
-// when to show it (the tech stack marquee shows logos in grey until hovered).
+// The brand colour is passed as the CSS variable --brand.
 // Logos are decorative: the name is always written next to them, so they're aria-hidden.
 export function Logo({ name, size = 14, mono = false, fallback = true, className = '' }) {
   const logo = findLogo(name)
@@ -50,7 +56,7 @@ export function Logo({ name, size = 14, mono = false, fallback = true, className
       height={size}
       aria-hidden="true"
       focusable="false"
-      style={{ '--brand': `#${logo.hex}` }}
+      style={{ '--brand': brandOnDark(logo.hex) }}
     >
       <path fill="currentColor" d={logo.path} />
     </svg>

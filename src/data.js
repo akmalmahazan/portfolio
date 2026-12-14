@@ -1,105 +1,26 @@
 // ─────────────────────────────────────────────────────────────
-// All the words on the site live here. Edit text in this file;
-// you never need to open a component to change content.
+// The words about you, your projects and your certificates live here.
 //
-// Rules of thumb:
-//  - An empty string ('') means "not set": the UI hides that thing.
+//  - An empty string ('') means "not set": the page hides that thing.
 //  - Avoid em dashes in visible text (use a comma, colon or "to").
 // ─────────────────────────────────────────────────────────────
 
 export const person = {
-  name: 'Akmal Arif',
-  heroName: 'Akmal Arif Mahazan', // the big name at the top of the home page
+  name: 'Akmal Arif Mahazan',
   fullName: 'Akmal Arif bin Mahazan',
   email: 'akmalmahazan@gmail.com',
   github: 'https://github.com/akmalmahazan',
   linkedin: 'https://www.linkedin.com/in/akmal-arif-mahazan',
-  githubUser: 'akmalmahazan',
-  location: 'Selangor, Malaysia',
-  degree: 'BSc Computer Science (Computer Systems & Networking)',
-  university: 'UMPSA (Universiti Malaysia Pahang Al-Sultan Abdullah)',
-  photo: '/akmal.webp', // in the public folder; '' hides it
-  photoSmall: '/akmal-480.webp', // same portrait, 480px wide, for phones
-  timeZone: 'Asia/Kuala_Lumpur',
-  timeZoneLabel: 'MYT',
-  // The PDF in the public folder. Set to '' to show "Resume (soon)" instead.
+  // The PDF in the public folder. Set to '' to hide the link.
   resume: '/resume.pdf',
 }
 
-export const hero = {
-  status: 'Open to industrial training, Feb to Aug 2027',
-  // The intro paragraph. Plain strings are normal text.
-  // { claim, note } pieces become numbered claims with a margin note (the evidence).
-  // { mark } pieces get the yellow highlighter stroke.
-  intro: [
-    'Computer Science student at ',
-    { claim: 'UMPSA', note: "Systems & Networking · Dean's List, semesters 4 to 6" },
-    ', on the ',
-    { mark: 'defending side of security' },
-    '. I built ',
-    {
-      claim: 'a phishing detector that explains itself',
-      note: 'Random Forest + LIME/SHAP, read-only Gmail API',
-    },
-    ', run ',
-    { claim: 'a home SOC lab', note: 'Wazuh → n8n → AbuseIPDB → Telegram, plus Suricata' },
-    ' that alerts my phone, and practise on ',
-    { claim: 'CTF challenges', note: 'SQLi, blind XXE, SSRF, a ROP chain, a custom VM in angr' },
-    ' when the alerts are quiet.',
-  ],
-  evidenceButton: 'Show the evidence',
-  evidenceButtonOpen: 'Hide the evidence',
-  primaryAction: 'See selected work',
-  facts: [
-    'Based in Selangor',
-    'BSc Computer Science (Computer Systems & Networking), UMPSA',
-  ],
-}
-
-export const sections = {
-  work: {
-    number: '01',
-    label: 'Selected work',
-    heading: 'My case files.',
-    mark: 'case files',
-    lede: 'What I built, why I built it, and what comes next.',
-  },
-  stack: {
-    number: '02',
-    label: 'Tech stack',
-    heading: 'Tools I have actually used.',
-    mark: 'actually used',
-    lede: 'Every tool here is used in at least one of the projects above.',
-  },
-  credentials: {
-    number: '03',
-    label: 'Credentials',
-    heading: 'Paper trail, labelled honestly.',
-    mark: 'labelled honestly',
-    lede: 'Certifications are exams I passed. Courses are training I completed.',
-  },
-  github: {
-    number: '04',
-    label: 'On GitHub',
-    heading: 'Latest pushes, fetched live.',
-    mark: 'fetched live',
-    lede: 'My contributions and my newest repositories.',
-  },
-  contact: {
-    number: '05',
-    label: 'Contact',
-    heading: 'Got a SOC, network or cloud team that takes interns?',
-    mark: 'takes interns',
-    lede: "I'm open to industrial training from 22 Feb to 7 Aug 2027, in a SOC, network or cloud team, in KL, Selangor, Penang or Kedah.",
-  },
-}
-
 // ─── Projects ────────────────────────────────────────────────
-// live:  a URL to the running site. Empty → the "Live site" button is hidden.
-// repo:  a URL to the code. Empty → the "Code on GitHub" button is hidden.
-// image: a path to a screenshot in /public (e.g. '/shots/mailshield.png').
-//        Empty → a drawn illustration is shown instead.
-// illustration: which drawn illustration to use when there is no image.
+// The first project is shown big, the next two as a pair, the rest three in a row.
+// live:  a URL to the running site. repo: a URL to the code.
+// image: the name of a 16:9 screenshot in public/img, saved at two widths
+//        (name-960.webp and name-1920.webp). Leave it out to use the drawing
+//        with the same id in components/Illustrations.jsx.
 // story: [heading, text] pairs, shown as rows on the project page.
 export const projects = [
   {
@@ -113,10 +34,9 @@ export const projects = [
     when: 'Mar 2026 to Feb 2027',
     status: 'In progress',
     live: '',
-    repo: '',
-    image: '',
-    imageAlt: '',
-    illustration: 'mailshield',
+    repo: 'https://github.com/akmalmahazan/mailshield_ai',
+    image: 'mailshield',
+    imageAlt: 'MailShield AI sign-in page: Every email, checked before you trust it',
     story: [
       [
         'The problem',
@@ -137,6 +57,112 @@ export const projects = [
     ],
   },
   {
+    id: 'pdflah',
+    label: 'Side project',
+    title: 'PDFLah!',
+    short: 'Merge, convert and edit PDFs right in the browser. Your files never leave your device.',
+    stack: ['JavaScript', 'Vite'],
+    role: '',
+    when: '',
+    status: '',
+    live: '',
+    repo: 'https://github.com/akmalmahazan/PDFLah',
+    image: 'pdflah',
+    imageAlt: 'PDFLah! home page: Your PDFs, sorted here lah, with Convert, Pages and Edit panels',
+    story: [
+      [
+        'The idea',
+        'Many PDF sites ask you to upload your file first. This one never does, so private documents stay private.',
+      ],
+      [
+        'What I built',
+        'A set of PDF tools that run inside the page: merge, split, rotate, reorder, edit, and convert to Word, PowerPoint or Excel. There is no server to upload to.',
+      ],
+      [
+        'Really hiding text',
+        'Drawing a box over a word only hides it, and the text can still be copied. The secure download turns edited pages into images, then reopens the file to check that the text is gone.',
+      ],
+    ],
+  },
+  {
+    id: 'fkpark',
+    label: 'Group coursework',
+    title: 'FKPark',
+    short: 'A campus parking website where students book spaces, security staff issue summonses and admins manage the areas.',
+    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'Chart.js'],
+    role: 'Group project',
+    when: '',
+    status: '',
+    live: 'https://fkpark.infinityfreeapp.com',
+    repo: 'https://github.com/akmalmahazan/fkpark',
+    image: 'fkpark',
+    imageAlt: 'FKPark sign-in page with username, password and role fields',
+    story: [
+      [
+        'For students',
+        'Register a vehicle, see which areas have space, and book a spot. Scanning a QR code at the space starts the parking session.',
+      ],
+      [
+        'For staff',
+        'Security staff approve vehicles and issue summonses that add demerit points. Admins manage parking areas, close them for events and watch live occupancy.',
+      ],
+      [
+        'Security basics',
+        'Passwords are hashed with bcrypt, pages are limited by role, forms carry CSRF tokens and database queries use prepared statements.',
+      ],
+    ],
+  },
+  {
+    id: 'prtg-monitoring',
+    label: 'Coursework',
+    title: 'Network monitoring with PRTG',
+    short: 'A real Cisco network, monitored for faults, traffic, performance and security, with automatic config backups.',
+    stack: ['Cisco IOS', 'PRTG', 'Python'],
+    role: '',
+    when: '',
+    status: '',
+    live: '',
+    repo: '',
+    story: [
+      [
+        'The network',
+        'One physical Cisco router and three switches, set up over console cable. Users sit on VLANs 10 and 20, management has its own VLAN 99, and the router passes traffic between them.',
+      ],
+      [
+        'What it watches',
+        'PRTG covers all five areas of the FCAPS model: fault, configuration, accounting, performance and security. Ping and SNMP sensors send fault alerts to Teams, and thresholds track bandwidth and CPU.',
+      ],
+      [
+        'Automatic backups',
+        "Four Python scripts pull each device's running config over serial. PRTG runs them daily and keeps timestamped copies.",
+      ],
+    ],
+  },
+  {
+    id: 'campus-assessment',
+    label: 'Security assessment',
+    title: 'Campus network assessment',
+    short: 'An authorised vulnerability assessment of a campus network segment and a web portal, with fixes for what it found.',
+    stack: ['Nmap', 'sqlmap'],
+    role: '',
+    when: '2025',
+    status: '',
+    live: '',
+    repo: '',
+    // Kept general on purpose: the weaknesses found belong in the report, not on a public page.
+    story: [
+      [
+        'Permission first',
+        'The work had a defined scope and a signed ethical-hacking agreement before any testing started.',
+      ],
+      [
+        'What I did',
+        'I mapped live hosts, open ports and services with Nmap, arp-scan and dig. Then I tested for SQL injection, weak passwords and phishing.',
+      ],
+      ['The result', 'Five findings, each rated by CVSS, with recommended fixes.'],
+    ],
+  },
+  {
     id: 'soc-lab',
     label: 'Side project',
     title: 'SOC home lab',
@@ -148,9 +174,6 @@ export const projects = [
     status: 'Running',
     live: '',
     repo: 'https://github.com/akmalmahazan/soc-home-lab',
-    image: '',
-    imageAlt: '',
-    illustration: 'soc',
     story: [
       [
         'The problem',
@@ -185,9 +208,6 @@ export const projects = [
     status: 'Deployed',
     live: '',
     repo: '',
-    image: '',
-    imageAlt: '',
-    illustration: 'bot',
     story: [
       [
         'The problem',
@@ -204,62 +224,6 @@ export const projects = [
     ],
   },
   {
-    id: 'prtg-monitoring',
-    label: 'Coursework',
-    title: 'Network monitoring with PRTG',
-    short: 'A real Cisco network, monitored for faults, traffic, performance and security, with automatic config backups.',
-    stack: ['Cisco IOS', 'PRTG', 'Python'],
-    role: '',
-    when: '',
-    status: '',
-    live: '',
-    repo: '',
-    image: '',
-    imageAlt: '',
-    illustration: 'fcaps',
-    story: [
-      [
-        'The network',
-        'One physical Cisco router and three switches, set up over console cable. Users sit on VLANs 10 and 20, management has its own VLAN 99, and the router passes traffic between them.',
-      ],
-      [
-        'What it watches',
-        'PRTG covers all five areas of the FCAPS model: fault, configuration, accounting, performance and security. Ping and SNMP sensors send fault alerts to Teams, and thresholds track bandwidth and CPU.',
-      ],
-      [
-        'Automatic backups',
-        "Four Python scripts pull each device's running config over serial. PRTG runs them daily and keeps timestamped copies.",
-      ],
-    ],
-  },
-  {
-    id: 'campus-assessment',
-    label: 'Security assessment',
-    title: 'Campus network assessment',
-    short: 'An authorised vulnerability assessment of a campus network segment and a web portal, with fixes for what it found.',
-    stack: ['Nmap', 'sqlmap'],
-    role: '',
-    when: '2025',
-    status: '',
-    live: '',
-    repo: '',
-    image: '',
-    imageAlt: '',
-    illustration: 'report',
-    // Kept general on purpose: the weaknesses found belong in the report, not on a public page.
-    story: [
-      [
-        'Permission first',
-        'The work had a defined scope and a signed ethical-hacking agreement before any testing started.',
-      ],
-      [
-        'What I did',
-        'I mapped live hosts, open ports and services with Nmap, arp-scan and dig. Then I tested for SQL injection, weak passwords and phishing.',
-      ],
-      ['The result', 'Five findings, each rated by CVSS, with recommended fixes.'],
-    ],
-  },
-  {
     id: 'active-directory',
     label: 'Group coursework',
     title: 'Active Directory setup',
@@ -270,43 +234,11 @@ export const projects = [
     status: '',
     live: '',
     repo: '',
-    image: '',
-    imageAlt: '',
-    illustration: 'domain',
     story: [
       ['The setup', 'A Windows Server 2022 domain controller running on Hyper-V, with three client machines joined to the domain.'],
       [
         'What it manages',
         'Domain users and security groups, Group Policy restrictions, hidden file shares and Folder Redirection.',
-      ],
-    ],
-  },
-  {
-    id: 'fkpark',
-    label: 'Group coursework',
-    title: 'FKPark',
-    short: 'A campus parking website where students book spaces, security staff issue summonses and admins manage the areas.',
-    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'Chart.js'],
-    role: 'Group project',
-    when: '',
-    status: '',
-    live: 'https://fkpark.infinityfreeapp.com',
-    repo: 'https://github.com/akmalmahazan/fkpark',
-    image: '',
-    imageAlt: '',
-    illustration: 'parking',
-    story: [
-      [
-        'For students',
-        'Register a vehicle, see which areas have space, and book a spot. Scanning a QR code at the space starts the parking session.',
-      ],
-      [
-        'For staff',
-        'Security staff approve vehicles and issue summonses that add demerit points. Admins manage parking areas, close them for events and watch live occupancy.',
-      ],
-      [
-        'Security basics',
-        'Passwords are hashed with bcrypt, pages are limited by role, forms carry CSRF tokens and database queries use prepared statements.',
       ],
     ],
   },
@@ -321,57 +253,44 @@ export const projects = [
     status: '',
     live: '',
     repo: 'https://github.com/akmalmahazan/cross-platform-chat',
-    image: '',
-    imageAlt: '',
-    illustration: 'chat',
     story: [
       ['What it does', 'Two people can chat and send each other files in real time, one on Windows and the other on Ubuntu.'],
       ['How it works', 'The two sides talk over TCP sockets. Separate threads handle typing, receiving and sending files, so you can keep chatting during a transfer. A shared password encrypts everything.'],
       ['Tested', 'I rebuilt it in Python in 2026 and sent a picture from Windows to an Ubuntu virtual machine. Its SHA-256 hash was the same on both sides.'],
     ],
   },
-  {
-    id: 'portfolio',
-    label: 'Personal site',
-    title: 'This portfolio',
-    short: 'The website you are on now: my projects, certificates and GitHub activity, laid out like a casebook.',
-    stack: ['React', 'Vite', 'JavaScript', 'CSS'],
-    role: '',
-    when: '2026',
-    status: '',
-    live: '',
-    repo: 'https://github.com/akmalmahazan/portfolio',
-    image: '',
-    imageAlt: '',
-    illustration: 'portfolio',
-    story: [
-      [
-        'The idea',
-        'A casebook. Claims in the introduction are numbered like footnotes, and each one has its evidence next to it.',
-      ],
-      [
-        'Small details',
-        'A plane shoots down my real GitHub contribution squares, and the Penang sunset in the footer is drawn entirely in dots.',
-      ],
-      [
-        'Made for everyone',
-        'It works on phones and with a keyboard, and it keeps still for visitors who ask their device for less motion.',
-      ],
-    ],
-  },
 ]
 
-// ─── Tech stack (the scrolling row of logos) ─────────────────
-// Built from the projects' stack lists above, each tool once, so it only
-// ever shows tools you really used. To choose your own list instead, replace
-// this with an array, e.g. ['Python', 'Wazuh', 'Suricata'], and update
-// sections.stack.lede to match.
-export const techStack = [...new Set(projects.flatMap((p) => p.stack))]
+// MailShield's own test results, from the reports folder in its repository.
+export const mailshieldResults = {
+  // evaluation.txt, modern phishing test set
+  figure: '92.4%',
+  text: 'of 1,035 modern phishing emails caught in testing. Before I retrained the model, it was 72.6%.',
+  // xai_comparison.csv: SHAP values for one phishing email in the test set
+  words: [
+    ['click', 0.148],
+    ['get', 0.101],
+    ['free', 0.053],
+    ['site', 0.037],
+    ['minutes', 0.035],
+    ['today', 0.026],
+  ],
+}
+
+// ─── Tech stack (the moving row of logos) ────────────────────
+// Only tools used in a project above or in this site, and only ones with an
+// official logo in logos.js. NLTK and LIME have none, so they appear as text
+// on the MailShield page instead.
+export const techStack = [
+  'Python', 'React', 'PostgreSQL', 'Cisco', 'JavaScript', 'scikit-learn', 'Windows Server',
+  'Flask', 'Nmap', 'PHP', 'Ubuntu', 'SHAP', 'MySQL', 'PRTG', 'Vite', 'Kali Linux', 'Gmail API',
+  'sqlmap', 'Bootstrap', 'Suricata', 'SQLite', 'Telegram', 'n8n', 'Wazuh', 'Chart.js',
+]
 
 // ─── Credentials ─────────────────────────────────────────────
 // kind: 'certification' (an exam passed) or 'course' (training completed).
-// date / valid / verify: leave '' if you don't have it; the UI hides empty fields.
-// verify: a URL to a verification page (Credly, Oracle, etc). Set → a "Show credential ↗" button appears.
+// date / valid / verify: leave '' if you don't have it; the page hides empty fields.
+// verify: a URL to a verification page (Credly, Oracle, etc). Set → the title becomes a link.
 // logo: the company whose logo is shown (see src/logos.js).
 export const credentials = [
   {
@@ -427,33 +346,16 @@ export const credentials = [
   },
 ]
 
+// ─── GitHub activity ─────────────────────────────────────────
+// The chart and the latest repositories load live from GitHub when someone opens the page.
 export const githubSection = {
-  // The daily drawing of your contribution squares, made by the snake action in your profile repo.
-  contributions: 'https://raw.githubusercontent.com/akmalmahazan/akmalmahazan/output/github-snake.svg',
-  // Repos to leave out (your profile README repo has the same name as your username).
+  user: 'akmalmahazan',
+  // Repositories to leave out (the profile README has the same name as the username).
   exclude: ['akmalmahazan'],
   show: 3,
 }
 
-// The music button in the menu. For another song: YouTube → Share → Copy.
-// An empty list hides the button.
-export const songs = [
-  { title: 'Fake Plastic Trees', artist: 'Radiohead', link: 'https://www.youtube.com/watch?v=n5h0qHwNrHk' },
-  { title: 'Die On This Hill', artist: 'SIENNA SPIRO', link: 'https://www.youtube.com/watch?v=otzXtiodkEE' },
-  { title: 'Apocalypse', artist: 'CAS', link: 'https://www.youtube.com/watch?v=sElE_BfQ67s' },
-]
-// How loud songs start, from 0 to 100. Visitors can change it.
-export const songVolume = 15
-
-export const footer = {
-  about: 'Computer Science student at UMPSA, on the defending side of security.',
-  links: [
-    ['Work', '#work'],
-    ['Tech stack', '#stack'],
-    ['Credentials', '#credentials'],
-    ['GitHub activity', '#github'],
-    ['Contact', '#contact'],
-  ],
-  builtWith: 'Built with React, Motion and Lenis',
-  place: 'Penang', // next to the clock
-}
+// ─── Music ───────────────────────────────────────────────────
+// The record player in the corner. The song is in the public folder.
+// Set file to '' to remove the player. volume goes from 0 to 100.
+export const music = { file: '/background-song.mp3', volume: 35 }

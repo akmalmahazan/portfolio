@@ -2,18 +2,13 @@ import { useLayoutEffect, useRef } from 'react'
 import { MotionConfig } from 'motion/react'
 import { person, projects } from './data.js'
 import { memory, useHash } from './lib/router.js'
-import { useFancyPointer } from './lib/media.js'
 import { scrollToSection, scrollToSectionSettled, scrollToY, useSmoothScroll } from './lib/scroll.js'
+import { Activity } from './components/Activity.jsx'
 import { BackToTop } from './components/BackToTop.jsx'
-import { Contact } from './components/Contact.jsx'
-import { Credentials } from './components/Credentials.jsx'
-import { Cursor } from './components/Cursor.jsx'
-import { Footer } from './components/Footer.jsx'
-import { GitHub } from './components/GitHub.jsx'
-import { Hero } from './components/Hero.jsx'
-import { Nav } from './components/Nav.jsx'
 import { ProjectPage } from './components/ProjectPage.jsx'
+import { About, Contact, Footer, Hero, Nav, Papers } from './components/Sections.jsx'
 import { TechStack } from './components/TechStack.jsx'
+import { Turntable } from './components/Turntable.jsx'
 import { Work } from './components/Work.jsx'
 
 // The home title comes from index.html (no document while the page is pre-built).
@@ -21,7 +16,6 @@ const HOME_TITLE = typeof document === 'undefined' ? '' : document.title
 
 export default function App() {
   useSmoothScroll()
-  const fancy = useFancyPointer()
   const hash = useHash()
 
   // "#case-<id>" → that project; anything else (or an unknown id) → home.
@@ -39,7 +33,7 @@ export default function App() {
     prev.current = { page }
 
     if (project) {
-      document.title = `${project.title} · ${person.name}`
+      document.title = `${project.title}, ${person.name}`
       if (pageChanged) {
         scrollToY(0, { immediate: true })
         if (!firstLoad) document.getElementById('page-title')?.focus({ preventScroll: true })
@@ -65,27 +59,26 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Nav onHome={!project} />
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav />
       <main id="main" tabIndex={-1}>
         {project ? (
           <ProjectPage key={project.id} project={project} />
         ) : (
           <>
             <Hero />
+            <About />
             <Work />
+            <Activity />
             <TechStack />
-            <Credentials />
-            <GitHub />
+            <Papers />
           </>
         )}
         <Contact />
       </main>
       <Footer />
+      <Turntable />
       <BackToTop />
-      {fancy && <Cursor />}
     </MotionConfig>
   )
 }

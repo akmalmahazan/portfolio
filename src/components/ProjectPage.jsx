@@ -1,105 +1,90 @@
-import { projects } from '../data.js'
+import { motion } from 'motion/react'
+import { mailshieldResults, projects } from '../data.js'
 import { linkHandler, projectHash } from '../lib/router.js'
-import { Preview } from './Illustrations.jsx'
-import { Logo, LogoName } from './Logo.jsx'
-import { Magnetic } from './Magnetic.jsx'
-import { Reveal } from './Reveal.jsx'
+import { Out } from './Out.jsx'
+import { Preview } from './Photos.jsx'
 
-// One row of the facts table. Renders nothing when the value is empty.
-function Fact({ label, children, className }) {
-  if (!children) return null
-  return (
-    <div className="fact">
+const ease = [0.16, 1, 0.3, 1]
+
+// Renders nothing when the value is empty.
+const Fact = ({ label, children }) =>
+  children ? (
+    <div>
       <dt>{label}</dt>
-      <dd className={className}>{children}</dd>
+      <dd>{children}</dd>
     </div>
+  ) : null
+
+// MailShield only: the test result, and the words SHAP blamed in one real test email.
+function Evidence() {
+  const { figure, text, words } = mailshieldResults
+  const max = words[0][1]
+  return (
+    <section className="evidence" aria-labelledby="h-evidence">
+      <div>
+        <h2 id="h-evidence">How well it works</h2>
+        <p className="result"><strong>{figure}</strong> {text}</p>
+      </div>
+      <figure>
+        <ul>
+          {words.map(([word, value], i) => (
+            <li key={word}>
+              <span>{word}</span>
+              <span className="track" aria-hidden="true">
+                <motion.span
+                  style={{ width: `${(value / max) * 100}%` }}
+                  initial={{ clipPath: 'inset(0 100% 0 0)' }}
+                  whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: i * 0.06, ease }}
+                />
+              </span>
+              <span className="num">+{value.toFixed(3)}</span>
+            </li>
+          ))}
+        </ul>
+        <figcaption>The words that pushed one real test email towards phishing, measured with SHAP.</figcaption>
+      </figure>
+    </section>
   )
 }
 
 export function ProjectPage({ project }) {
-  const index = projects.findIndex((p) => p.id === project.id)
-  const next = projects[(index + 1) % projects.length]
-
+  const next = projects[(projects.indexOf(project) + 1) % projects.length]
   return (
-    <article className="case" aria-labelledby="page-title">
-      <div className="wrap">
-        <Reveal initial={false} i={0}>
-          <a className="back-link" href="#work" onClick={linkHandler('#work')}>
-            <span aria-hidden="true" className="back-arrow">←</span>
-            All projects
-          </a>
-        </Reveal>
-
-        <header className="case-head">
-          <Reveal initial={false} as="p" i={1} className="pill">
-            {project.label}
-          </Reveal>
-          <Reveal initial={false} as="h1" i={2} id="page-title" tabIndex={-1} className="case-title">
-            {project.title}
-          </Reveal>
-          <Reveal initial={false} as="p" i={3} className="case-short">
-            {project.short}
-          </Reveal>
+    <motion.article className="case container" aria-labelledby="page-title" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+      <p><a className="back" href="#work" onClick={linkHandler('#work')}>All projects</a></p>
+      <header>
+        <h1 id="page-title" tabIndex={-1}>{project.title}</h1>
+        <div>
+          <p className="lead">{project.short}</p>
           {(project.live || project.repo) && (
-            <Reveal initial={false} i={4} className="case-actions">
-              {project.live && (
-                <Magnetic href={project.live} target="_blank" rel="noopener noreferrer" className="btn-primary" data-cursor="visit">
-                  Live site ↗<span className="visually-hidden"> (opens in a new tab)</span>
-                </Magnetic>
-              )}
-              {project.repo && (
-                <a className="btn btn-ghost" href={project.repo} target="_blank" rel="noopener noreferrer" data-cursor="visit">
-                  <span className="btn-label">
-                    <Logo name="GitHub" size={18} mono />
-                    Code on GitHub ↗<span className="visually-hidden"> (opens in a new tab)</span>
-                  </span>
-                </a>
-              )}
-            </Reveal>
+            <p className="actions">
+              {project.live && <Out className="btn btn--primary" href={project.live}>Open the site</Out>}
+              {project.repo && <Out className="btn" href={project.repo}>See the code</Out>}
+            </p>
           )}
-        </header>
-
-        <Reveal i={5} className="case-facts">
-          <dl className="facts">
-            <Fact label="Role">{project.role}</Fact>
-            <Fact label="When">{project.when}</Fact>
-            <Fact label="Status" className="status-text">
-              {project.status}
-            </Fact>
-            <Fact label="Stack">
-              {project.stack.length > 0 && <ul className="chips">
-                {project.stack.map((s) => (
-                  <li key={s} className="chip">
-                    <LogoName name={s} />
-                  </li>
-                ))}
-              </ul>}
-            </Fact>
-          </dl>
-        </Reveal>
-
-        {(project.image || project.illustration) && (
-          <Reveal i={6} className="case-preview">
-            <Preview project={project} large />
-          </Reveal>
-        )}
-
-        <div className="story">
-          {project.story.map(([heading, text], i) => (
-            <Reveal key={heading} i={i % 2} className="story-row">
-              <h2 className="story-heading">{heading}</h2>
-              <p className="story-text">{text}</p>
-            </Reveal>
-          ))}
         </div>
-
-        <Reveal className="next">
-          <a className="next-link" href={projectHash(next.id)} data-cursor="open" onClick={linkHandler(projectHash(next.id))}>
-            <span className="next-kicker">Next project →</span>
-            <span className="next-title">{next.title}</span>
-          </a>
-        </Reveal>
-      </div>
-    </article>
+      </header>
+      <Preview project={project} sizes="(max-width: 90rem) 94vw, 82rem" />
+      <dl className="facts">
+        <Fact label="Type">{project.label}</Fact>
+        <Fact label="Role">{project.role}</Fact>
+        <Fact label="When">{project.when}</Fact>
+        <Fact label="Status">{project.status}</Fact>
+        <Fact label="Built with">{project.stack.join(', ')}</Fact>
+      </dl>
+      {project.story.map(([heading, text]) => (
+        <section className="story" key={heading}>
+          <h2>{heading}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+      {project.id === 'mailshield' && <Evidence />}
+      <p className="next">
+        <span>Next project</span>
+        <a href={projectHash(next.id)} onClick={linkHandler(projectHash(next.id))}>{next.title}</a>
+      </p>
+    </motion.article>
   )
 }
