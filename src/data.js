@@ -87,68 +87,6 @@ export const projects = [
     ],
   },
   {
-    id: 'fkpark',
-    label: 'Group coursework',
-    title: 'FKPark',
-    short: 'A campus parking website where students book spaces, security staff issue summonses and admins manage the areas.',
-    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'Chart.js'],
-    role: 'Group project',
-    when: '',
-    status: '',
-    live: 'https://fkpark.infinityfreeapp.com',
-    repo: 'https://github.com/akmalmahazan/fkpark',
-    image: 'fkpark',
-    imageAlt: 'FKPark sign-in page with username, password and role fields',
-    story: [
-      [
-        'For students',
-        'Register a vehicle, see which areas have space, and book a spot. Scanning a QR code at the space starts the parking session.',
-      ],
-      [
-        'For staff',
-        'Security staff approve vehicles and issue summonses that add demerit points. Admins manage parking areas, close them for events and watch live occupancy.',
-      ],
-      [
-        'Security basics',
-        'Passwords are hashed with bcrypt, pages are limited by role, forms carry CSRF tokens and database queries use prepared statements.',
-      ],
-    ],
-  },
-  {
-    id: 'prtg-monitoring',
-    label: 'Coursework',
-    title: 'Network monitoring with PRTG',
-    short: 'A real Cisco network, monitored for faults, traffic, performance and security, with automatic config backups.',
-    stack: ['Cisco IOS', 'PRTG', 'Python'],
-    role: '',
-    when: '',
-    status: '',
-    live: '',
-    repo: '',
-    image: 'prtg',
-    imageAlt: 'PRTG live map of the network: a router, a main switch, two access switches and four PCs, each with its sensor status',
-    story: [
-      [
-        'The network',
-        'One physical Cisco router and three switches, set up over console cable. Users sit on VLANs 10 and 20, management has its own VLAN 99, and the router passes traffic between them.',
-      ],
-      [
-        'What it watches',
-        'PRTG covers all five areas of the FCAPS model: fault, configuration, accounting, performance and security. Ping and SNMP sensors send fault alerts to Teams, and thresholds track bandwidth and CPU.',
-        [
-          ['prtg-pc-down', 'PRTG live map with one PC and its link marked red, while the router, switches and other PCs stay up', 'One PC goes down, and the live map turns it red.'],
-        ],
-      ],
-      [
-        'Automatic backups',
-        "Four Python scripts pull each device's running config over serial. PRTG runs them daily and keeps timestamped copies.",
-        [
-          ['prtg-rollback', 'Config viewer for Switch 2 with a rollback menu listing ten timestamped backups', 'The config viewer: pick a saved copy of Switch 2 to roll back to.'],
-        ],
-      ],
-    ],
-  },
-  {
     id: 'soc-lab',
     label: 'Side project',
     title: 'SOC home lab',
@@ -192,6 +130,68 @@ export const projects = [
       [
         "What's next",
         'pfSense as the firewall and gateway, automated attack simulations, and a Windows machine to monitor.',
+      ],
+    ],
+  },
+  {
+    id: 'prtg-monitoring',
+    label: 'Coursework',
+    title: 'Network monitoring with PRTG',
+    short: 'A real Cisco network, monitored for faults, traffic, performance and security, with automatic config backups.',
+    stack: ['Cisco IOS', 'PRTG', 'Python'],
+    role: '',
+    when: '',
+    status: '',
+    live: '',
+    repo: '',
+    image: 'prtg',
+    imageAlt: 'PRTG live map of the network: a router, a main switch, two access switches and four PCs, each with its sensor status',
+    story: [
+      [
+        'The network',
+        'One physical Cisco router and three switches, set up over console cable. Users sit on VLANs 10 and 20, management has its own VLAN 99, and the router passes traffic between them.',
+      ],
+      [
+        'What it watches',
+        'PRTG covers all five areas of the FCAPS model: fault, configuration, accounting, performance and security. Ping and SNMP sensors send fault alerts to Teams, and thresholds track bandwidth and CPU.',
+        [
+          ['prtg-pc-down', 'PRTG live map with one PC and its link marked red, while the router, switches and other PCs stay up', 'One PC goes down, and the live map turns it red.'],
+        ],
+      ],
+      [
+        'Automatic backups',
+        "Four Python scripts pull each device's running config over serial. PRTG runs them daily and keeps timestamped copies.",
+        [
+          ['prtg-rollback', 'Config viewer for Switch 2 with a rollback menu listing ten timestamped backups', 'The config viewer: pick a saved copy of Switch 2 to roll back to.'],
+        ],
+      ],
+    ],
+  },
+  {
+    id: 'fkpark',
+    label: 'Group coursework',
+    title: 'FKPark',
+    short: 'A campus parking website where students book spaces, security staff issue summonses and admins manage the areas.',
+    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'Chart.js'],
+    role: 'Group project',
+    when: '',
+    status: '',
+    live: 'https://fkpark.infinityfreeapp.com',
+    repo: 'https://github.com/akmalmahazan/fkpark',
+    image: 'fkpark',
+    imageAlt: 'FKPark sign-in page with username, password and role fields',
+    story: [
+      [
+        'For students',
+        'Register a vehicle, see which areas have space, and book a spot. Scanning a QR code at the space starts the parking session.',
+      ],
+      [
+        'For staff',
+        'Security staff approve vehicles and issue summonses that add demerit points. Admins manage parking areas, close them for events and watch live occupancy.',
+      ],
+      [
+        'Security basics',
+        'Passwords are hashed with bcrypt, pages are limited by role, forms carry CSRF tokens and database queries use prepared statements.',
       ],
     ],
   },
