@@ -58,6 +58,7 @@ export function Hero() {
           <p className="lead">Computer Science student working across networking, cybersecurity, cloud security and IT.</p>
           <p className="actions">
             <a className="btn btn--primary" href={`mailto:${person.email}`}>Email me</a>
+            {person.resume && <Out className="btn" href={person.resume}>Resume</Out>}
             <Jump className="btn" to="#work">See my work</Jump>
           </p>
         </motion.div>

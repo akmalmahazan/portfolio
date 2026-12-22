@@ -123,6 +123,8 @@ export const projects = [
     status: '',
     live: '',
     repo: '',
+    image: 'prtg',
+    imageAlt: 'PRTG live map of the network: a router, a main switch, two access switches and four PCs, each with its sensor status',
     story: [
       [
         'The network',
@@ -136,30 +138,6 @@ export const projects = [
         'Automatic backups',
         "Four Python scripts pull each device's running config over serial. PRTG runs them daily and keeps timestamped copies.",
       ],
-    ],
-  },
-  {
-    id: 'campus-assessment',
-    label: 'Security assessment',
-    title: 'Campus network assessment',
-    short: 'An authorised vulnerability assessment of a campus network segment and a web portal, with fixes for what it found.',
-    stack: ['Nmap', 'sqlmap'],
-    role: '',
-    when: '2025',
-    status: '',
-    live: '',
-    repo: '',
-    // Kept general on purpose: the weaknesses found belong in the report, not on a public page.
-    story: [
-      [
-        'Permission first',
-        'The work had a defined scope and a signed ethical-hacking agreement before any testing started.',
-      ],
-      [
-        'What I did',
-        'I mapped live hosts, open ports and services with Nmap, arp-scan and dig. Then I tested for SQL injection, weak passwords and phishing.',
-      ],
-      ['The result', 'Five findings, each rated by CVSS, with recommended fixes.'],
     ],
   },
   {
@@ -195,6 +173,30 @@ export const projects = [
         "What's next",
         'pfSense as the firewall and gateway, automated attack simulations, and a Windows machine to monitor.',
       ],
+    ],
+  },
+  {
+    id: 'campus-assessment',
+    label: 'Security assessment',
+    title: 'Campus network assessment',
+    short: 'An authorised vulnerability assessment of a campus network segment and a web portal, with fixes for what it found.',
+    stack: ['Nmap', 'sqlmap'],
+    role: '',
+    when: '2025',
+    status: '',
+    live: '',
+    repo: '',
+    // Kept general on purpose: the weaknesses found belong in the report, not on a public page.
+    story: [
+      [
+        'Permission first',
+        'The work had a defined scope and a signed ethical-hacking agreement before any testing started.',
+      ],
+      [
+        'What I did',
+        'I mapped live hosts, open ports and services with Nmap, arp-scan and dig. Then I tested for SQL injection, weak passwords and phishing.',
+      ],
+      ['The result', 'Five findings, each rated by CVSS, with recommended fixes.'],
     ],
   },
   {
