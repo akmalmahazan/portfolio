@@ -3,7 +3,7 @@ import { mailshieldResults, projects } from '../data.js'
 import { linkHandler, projectHash } from '../lib/router.js'
 import { LogoName } from './Logo.jsx'
 import { Out } from './Out.jsx'
-import { Preview } from './Photos.jsx'
+import { Preview, Print } from './Photos.jsx'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -79,10 +79,18 @@ export function ProjectPage({ project }) {
           </ul>
         </Fact>
       </dl>
-      {project.story.map(([heading, text]) => (
+      {project.story.map(([heading, text, pictures = []]) => (
         <section className="story" key={heading}>
           <h2>{heading}</h2>
-          <p>{text}</p>
+          <div>
+            <p>{text}</p>
+            {pictures.map(([name, alt, caption]) => (
+              <figure key={name}>
+                <Print src={`/img/${name}.webp`} width="960" height="540" alt={alt} />
+                <figcaption>{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
       ))}
       {project.id === 'mailshield' && <Evidence />}

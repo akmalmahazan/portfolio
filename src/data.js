@@ -21,7 +21,9 @@ export const person = {
 // image: the name of a 16:9 screenshot in public/img, saved at two widths
 //        (name-960.webp and name-1920.webp). Leave it out to use the drawing
 //        with the same id in components/Illustrations.jsx.
-// story: [heading, text] pairs, shown as rows on the project page.
+// story: [heading, text] pairs, shown as rows on the project page. Add a third item for
+//        pictures under the text: a list of [name, alt, caption], each saved as
+//        public/img/name.webp at 960 x 540.
 export const projects = [
   {
     id: 'mailshield',
@@ -133,10 +135,16 @@ export const projects = [
       [
         'What it watches',
         'PRTG covers all five areas of the FCAPS model: fault, configuration, accounting, performance and security. Ping and SNMP sensors send fault alerts to Teams, and thresholds track bandwidth and CPU.',
+        [
+          ['prtg-pc-down', 'PRTG live map with one PC and its link marked red, while the router, switches and other PCs stay up', 'One PC goes down, and the live map turns it red.'],
+        ],
       ],
       [
         'Automatic backups',
         "Four Python scripts pull each device's running config over serial. PRTG runs them daily and keeps timestamped copies.",
+        [
+          ['prtg-rollback', 'Config viewer for Switch 2 with a rollback menu listing ten timestamped backups', 'The config viewer: pick a saved copy of Switch 2 to roll back to.'],
+        ],
       ],
     ],
   },
@@ -152,6 +160,8 @@ export const projects = [
     status: 'Running',
     live: '',
     repo: 'https://github.com/akmalmahazan/soc-home-lab',
+    image: 'soc-lab',
+    imageAlt: 'n8n workflow: a webhook receives the alert, a filter checks it, AbuseIPDB looks up the IP address, then Telegram sends the message',
     story: [
       [
         'The problem',
@@ -160,14 +170,24 @@ export const projects = [
       [
         'What I built',
         'Wazuh collects logs from an Ubuntu endpoint and raises alerts. n8n picks them up, asks AbuseIPDB whether the source IP has a bad history, and sends the result to Telegram. Suricata watches the network traffic on the same endpoint.',
+        [
+          ['soc-telegram', 'Two Telegram messages from the Wazuh Alert Relay bot, each with the rule, alert level, attacker IP and abuse score', 'What Telegram shows me: the rule, the attacker IP and its AbuseIPDB score.'],
+        ],
       ],
       [
         'Tested with real attacks',
         'From Kali I ran a port scan, SSH brute-force attacks with three different tools, and a web vulnerability scan. Wazuh alone missed the port scan. After I added Suricata, the lab caught it.',
+        [
+          ['soc-brute-force', 'Wazuh dashboard with 89 authentication failures and a chart of password guessing, SSH and brute force techniques', 'Wazuh during the SSH brute-force test: 89 failed logins, matched to MITRE ATT&CK techniques.'],
+          ['soc-port-scan', 'Wazuh event list with two rows reading Suricata: Alert, NMAP Port Scan Detected', 'The port scan, now caught by Suricata and listed in Wazuh.'],
+        ],
       ],
       [
         'Too many alerts',
         'One web scan raised more than 8,000 alerts and flooded my Telegram. I added a limit per IP address in n8n, which cut it to about two alerts per attack.',
+        [
+          ['soc-flood', 'Wazuh dashboard with 8,057 alerts in total and a sharp spike on the chart', 'The web scan in Wazuh: 8,057 alerts in 15 minutes.'],
+        ],
       ],
       [
         "What's next",

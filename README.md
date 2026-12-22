@@ -51,7 +51,7 @@ The headings and short intro lines are in `src/components/Sections.jsx`.
   repo: '',                  // set a URL → "See the code" on the project page
   image: 'mailshield',       // a screenshot name (see below). Leave out to use the drawing
   imageAlt: '',              // describe the screenshot for screen readers
-  story: [['Heading', 'Text'], ...],
+  story: [['Heading', 'Text'], ...], // add a third item for pictures: [['name', 'alt', 'caption']] (960 × 540, public/img/name.webp)
 }
 ```
 

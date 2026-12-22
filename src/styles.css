@@ -267,6 +267,7 @@ td { width: 6rem; color: var(--color-ink-2); font-variant-numeric: tabular-nums;
 .case h2 { font-size: clamp(1.625rem, 2.4vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.15; }
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-sm) var(--gap-columns); padding: var(--space-xl) 0; border-top: 1px solid var(--color-rule); }
 .story p { font-size: 1.1875rem; }
+.story figure { margin: var(--space-xl) 0 0; }
 .evidence { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--gap-columns); padding: var(--space-xl) 0; border-top: 1px solid var(--color-rule); }
 .evidence .result { margin-top: var(--space-lg); }
 .evidence figure { margin: 0; }
